@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1800, initial-scale=1">
+<title>Page 4 Ideas x5 – Replacing Tickets</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#111;color:#fff;padding:40px;-webkit-font-smoothing:antialiased;}
+h1{text-align:center;font-size:28px;margin-bottom:8px;font-weight:800;letter-spacing:-0.5px;color:#94A3B8;}
+h2{text-align:center;font-size:14px;margin-bottom:32px;font-weight:500;color:#475569;}
+.row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;}
+.phone{width:375px;height:812px;border-radius:40px;overflow:hidden;position:relative;flex-shrink:0;
+  box-shadow:0 0 0 3px #333,0 20px 60px rgba(0,0,0,0.5);display:flex;flex-direction:column;}
+.phone-label{text-align:center;margin-top:12px;font-size:13px;font-weight:700;color:#64748B;letter-spacing:0.5px;max-width:375px;}
+
+/* ═══════════════════════════════════════════
+   1. MY PASS – Digital pass wallet
+   ═══════════════════════════════════════════ */
+.P1{background:#0F172A;}
+.P1 .hdr{padding:52px 16px 12px;display:flex;align-items:center;gap:10px;}
+.P1 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.P1 .scroll{flex:1;overflow-y:auto;padding:0 16px 16px;}
+
+.P1 .pass-card{
+  border-radius:24px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#1E40AF,#3B82F6,#60A5FA);
+  padding:24px;margin-bottom:16px;
+  box-shadow:0 8px 32px rgba(59,130,246,0.3);
+}
+.P1 .pass-card::before{
+  content:'';position:absolute;top:-30%;right:-20%;width:200px;height:200px;
+  border-radius:50%;background:rgba(255,255,255,0.08);
+}
+.P1 .pass-card::after{
+  content:'';position:absolute;bottom:-20%;left:-10%;width:150px;height:150px;
+  border-radius:50%;background:rgba(255,255,255,0.05);
+}
+.P1 .pc-resort{font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;position:relative;z-index:1;}
+.P1 .pc-type{font-size:26px;font-weight:900;margin-bottom:4px;position:relative;z-index:1;}
+.P1 .pc-dates{font-size:13px;color:rgba(255,255,255,0.7);font-weight:600;margin-bottom:20px;position:relative;z-index:1;}
+.P1 .pc-barcode{
+  background:rgba(255,255,255,0.95);border-radius:14px;padding:16px;text-align:center;
+  position:relative;z-index:1;
+}
+.P1 .barcode-lines{
+  display:flex;justify-content:center;gap:2px;margin-bottom:8px;
+}
+.P1 .bl{width:3px;height:50px;background:#1E293B;border-radius:1px;}
+.P1 .bl:nth-child(odd){width:2px;}
+.P1 .bl:nth-child(3n){width:4px;}
+.P1 .bl:nth-child(4n+1){height:40px;}
+.P1 .pc-id{font-size:12px;font-weight:700;color:#1E293B;letter-spacing:2px;}
+.P1 .pc-holder{display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:1;}
+.P1 .pc-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.P1 .pc-name{font-size:14px;font-weight:800;}
+.P1 .pc-email{font-size:11px;color:rgba(255,255,255,0.5);}
+
+.P1 .days-left{
+  text-align:center;padding:16px;border-radius:16px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);margin-bottom:12px;
+}
+.P1 .dl-num{font-size:42px;font-weight:900;color:#38BDF8;line-height:1;}
+.P1 .dl-label{font-size:12px;color:#94A3B8;font-weight:700;margin-top:4px;}
+
+.P1 .history{font-size:12px;font-weight:800;color:#94A3B8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;}
+.P1 .hist-item{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);
+  margin-bottom:6px;
+}
+.P1 .hi-date{font-size:12px;font-weight:700;min-width:50px;}
+.P1 .hi-info{flex:1;font-size:12px;color:#94A3B8;}
+.P1 .hi-runs{font-size:12px;font-weight:800;color:#38BDF8;}
+
+/* ═══════════════════════════════════════════
+   2. MY DAY – Live tracking dashboard
+   ═══════════════════════════════════════════ */
+.P2{background:#F0F4FA;}
+.P2 .hdr{background:linear-gradient(135deg,#0A1628,#162850);padding:52px 16px 16px;color:#fff;}
+.P2 .hdr-t{font-size:20px;font-weight:800;margin-bottom:12px;}
+.P2 .hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.P2 .hs{text-align:center;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);}
+.P2 .hs-val{font-size:24px;font-weight:900;line-height:1;}
+.P2 .hs-unit{font-size:11px;color:rgba(255,255,255,0.35);}
+.P2 .hs-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+.P2 .scroll{flex:1;overflow-y:auto;padding:16px;}
+.P2 .sec{font-size:13px;font-weight:800;color:#0A1628;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.P2 .sec-bar{width:4px;height:14px;border-radius:2px;background:#3B82F6;}
+.P2 .activity-card{
+  padding:14px;border-radius:16px;background:#fff;border:1px solid #E2E8F0;
+  margin-bottom:8px;display:flex;gap:12px;align-items:center;
+}
+.P2 .ac-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.P2 .ac-info{flex:1;}
+.P2 .ac-title{font-size:14px;font-weight:800;color:#0A1628;}
+.P2 .ac-sub{font-size:12px;color:#94A3B8;}
+.P2 .ac-val{font-size:16px;font-weight:900;color:#3B82F6;}
+.P2 .map-strip{
+  border-radius:14px;height:100px;margin-bottom:12px;
+  background:linear-gradient(135deg,#c5d8c5,#8aaa82);
+  display:flex;align-items:center;justify-content:center;
+  color:#3d5a35;font-size:12px;font-weight:700;border:1px solid #E2E8F0;
+}
+
+/* ═══════════════════════════════════════════
+   3. PROFILE + SETTINGS
+   ═══════════════════════════════════════════ */
+.P3{background:#0F172A;}
+.P3 .profile-hero{
+  padding:52px 20px 24px;text-align:center;
+  background:linear-gradient(180deg,rgba(139,92,246,0.1),transparent);
+}
+.P3 .ph-avatar{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 10px;
+  background:linear-gradient(135deg,#8B5CF6,#06B6D4);
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  box-shadow:0 4px 20px rgba(139,92,246,0.3);
+}
+.P3 .ph-name{font-size:20px;font-weight:900;margin-bottom:2px;}
+.P3 .ph-email{font-size:13px;color:#64748B;}
+.P3 .scroll{flex:1;overflow-y:auto;padding:0 16px 16px;}
+.P3 .menu-section{font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.8px;margin:16px 0 8px;padding-left:4px;}
+.P3 .menu-item{
+  display:flex;align-items:center;gap:12px;padding:14px;
+  border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);
+  margin-bottom:4px;cursor:pointer;transition:background 0.1s;
+}
+.P3 .menu-item:hover{background:rgba(255,255,255,0.06);}
+.P3 .mi-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.P3 .mi-label{flex:1;font-size:14px;font-weight:700;}
+.P3 .mi-arrow{color:#475569;font-size:14px;}
+.P3 .mi-badge{padding:2px 8px;border-radius:99px;background:rgba(59,130,246,0.12);color:#3B82F6;font-size:11px;font-weight:800;}
+.P3 .resort-card{
+  padding:16px;border-radius:16px;margin-top:4px;
+  background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(6,182,212,0.05));
+  border:1px solid rgba(139,92,246,0.12);
+}
+.P3 .rc-name{font-size:15px;font-weight:800;margin-bottom:2px;}
+.P3 .rc-loc{font-size:12px;color:#64748B;margin-bottom:8px;}
+.P3 .rc-btn{
+  padding:8px 16px;border-radius:10px;background:rgba(139,92,246,0.12);
+  color:#A78BFA;font-size:12px;font-weight:700;border:1px solid rgba(139,92,246,0.15);
+  cursor:pointer;display:inline-block;
+}
+
+/* ═══════════════════════════════════════════
+   4. FAVOURITES + LOGBOOK
+   ═══════════════════════════════════════════ */
+.P4{background:#F8FAFC;}
+.P4 .hdr{background:linear-gradient(135deg,#0A1628,#1A2D4D);padding:52px 16px 14px;color:#fff;display:flex;align-items:center;gap:10px;}
+.P4 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.P4 .tabs{display:flex;gap:0;margin:0;background:#fff;border-bottom:1px solid #E2E8F0;}
+.P4 .tab{flex:1;padding:12px;text-align:center;font-size:13px;font-weight:800;color:#94A3B8;cursor:pointer;border-bottom:3px solid transparent;}
+.P4 .tab.active{color:#3B82F6;border-bottom-color:#3B82F6;}
+.P4 .scroll{flex:1;overflow-y:auto;padding:16px;}
+.P4 .fav-card{
+  display:flex;gap:12px;padding:14px;border-radius:16px;
+  background:#fff;border:1px solid #E2E8F0;margin-bottom:8px;align-items:center;
+}
+.P4 .fav-marker{flex-shrink:0;}
+.P4 .fav-info{flex:1;}
+.P4 .fav-name{font-size:14px;font-weight:800;color:#0A1628;}
+.P4 .fav-meta{font-size:11px;color:#94A3B8;margin-top:2px;}
+.P4 .fav-heart{font-size:18px;color:#EF4444;cursor:pointer;}
+.P4 .fav-status{margin-top:4px;}
+.P4 .log-entry{
+  padding:14px;border-radius:16px;background:#fff;border:1px solid #E2E8F0;
+  margin-bottom:8px;
+}
+.P4 .le-date{font-size:12px;font-weight:700;color:#3B82F6;margin-bottom:4px;}
+.P4 .le-stats{display:flex;gap:12px;margin-bottom:6px;}
+.P4 .le-stat{font-size:12px;color:#0A1628;font-weight:700;}
+.P4 .le-stat span{color:#94A3B8;font-weight:500;}
+.P4 .le-runs{display:flex;gap:4px;flex-wrap:wrap;}
+.P4 .le-chip{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#F0F4FA;color:#4A5568;}
+
+/* ═══════════════════════════════════════════
+   5. SOCIAL / GROUP – Ski with friends
+   ═══════════════════════════════════════════ */
+.P5{background:#0F172A;}
+.P5 .hdr{padding:52px 16px 12px;display:flex;align-items:center;gap:10px;}
+.P5 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.P5 .hdr-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.P5 .scroll{flex:1;overflow-y:auto;padding:0 16px 16px;}
+
+.P5 .group-card{
+  padding:16px;border-radius:18px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(6,182,212,0.04));
+  border:1px solid rgba(139,92,246,0.12);
+}
+.P5 .gc-title{font-size:16px;font-weight:900;margin-bottom:4px;}
+.P5 .gc-meta{font-size:12px;color:#94A3B8;margin-bottom:12px;}
+.P5 .gc-avatars{display:flex;margin-bottom:12px;}
+.P5 .gc-av{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid #0F172A;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  margin-left:-8px;
+}
+.P5 .gc-av:first-child{margin-left:0;}
+.P5 .gc-av-1{background:linear-gradient(135deg,#8B5CF6,#A78BFA);}
+.P5 .gc-av-2{background:linear-gradient(135deg,#06B6D4,#22D3EE);}
+.P5 .gc-av-3{background:linear-gradient(135deg,#F59E0B,#FBBF24);}
+.P5 .gc-av-4{background:linear-gradient(135deg,#EF4444,#F87171);}
+.P5 .gc-av-more{background:#1E293B;font-size:11px;font-weight:800;color:#94A3B8;}
+.P5 .gc-map{
+  height:80px;border-radius:12px;
+  background:linear-gradient(135deg,#2a3a2a,#1e2e1e);
+  border:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  color:#475569;font-size:11px;font-weight:600;position:relative;
+}
+.P5 .gc-pin{
+  position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid;
+  box-shadow:0 0 6px;
+}
+
+.P5 .sec-title{font-size:12px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:0.8px;margin:16px 0 8px;}
+.P5 .friend-row{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);
+  margin-bottom:6px;
+}
+.P5 .fr-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.P5 .fr-name{flex:1;font-size:13px;font-weight:700;}
+.P5 .fr-status{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;}
+.P5 .fr-dot{width:6px;height:6px;border-radius:50%;}
+.P5 .fr-on{color:#22C55E;}.P5 .fr-off{color:#475569;}
+.P5 .fr-loc{font-size:10px;color:#64748B;font-weight:500;}
+
+.P5 .msg-btn{
+  margin-top:8px;padding:12px;border-radius:14px;
+  background:linear-gradient(135deg,#8B5CF6,#06B6D4);
+  text-align:center;font-size:14px;font-weight:800;color:#fff;
+  cursor:pointer;box-shadow:0 4px 16px rgba(139,92,246,0.25);
+}
+</style>
+</head>
+<body>
+
+<h1>Page 4 Ideas – Replacing Tickets</h1>
+<h2>Digital pass, live tracking, profile, logbook, social</h2>
+<div class="row">
+
+<!-- ═══ 1: MY PASS – Digital pass wallet ═══ -->
+<div>
+<div class="phone P1">
+  <div class="hdr"><div class="hdr-t">My Pass</div></div>
+  <div class="scroll">
+    <div class="pass-card">
+      <div class="pc-resort">Ax 3 Domaines</div>
+      <div class="pc-type">Season Pass</div>
+      <div class="pc-dates">Valid: Dec 14, 2025 – Apr 13, 2026</div>
+      <div class="pc-barcode">
+        <div class="barcode-lines">
+          <div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div>
+          <div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div>
+          <div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div>
+        </div>
+        <div class="pc-id">AX3D-2026-004182</div>
+      </div>
+      <div class="pc-holder">
+        <div class="pc-avatar">&#129399;</div>
+        <div><div class="pc-name">Alex Street</div><div class="pc-email">alex@example.com</div></div>
+      </div>
+    </div>
+    <div class="days-left">
+      <div class="dl-num">24</div>
+      <div class="dl-label">days remaining this season</div>
+    </div>
+    <div class="history">Recent visits</div>
+    <div class="hist-item"><div class="hi-date">Mar 18</div><div class="hi-info">5h 12m on mountain</div><div class="hi-runs">14 runs</div></div>
+    <div class="hist-item"><div class="hi-date">Mar 15</div><div class="hi-info">6h 30m on mountain</div><div class="hi-runs">18 runs</div></div>
+    <div class="hist-item"><div class="hi-date">Mar 12</div><div class="hi-info">4h 45m on mountain</div><div class="hi-runs">11 runs</div></div>
+    <div class="hist-item"><div class="hi-date">Mar 8</div><div class="hi-info">7h 02m on mountain</div><div class="hi-runs">22 runs</div></div>
+  </div>
+</div>
+<div class="phone-label">1. My Pass – Digital wallet with barcode, visit history</div>
+</div>
+
+<!-- ═══ 2: MY DAY – Live tracking ═══ -->
+<div>
+<div class="phone P2">
+  <div class="hdr">
+    <div class="hdr-t">My Day</div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val">12</div><div class="hs-lbl">Runs</div></div>
+      <div class="hs"><div class="hs-val">8.4<span class="hs-unit">km</span></div><div class="hs-lbl">Distance</div></div>
+      <div class="hs"><div class="hs-val">3:42</div><div class="hs-lbl">On snow</div></div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="map-strip">&#128506; Today's GPS trace on piste map</div>
+    <div class="sec"><div class="sec-bar"></div>Stats</div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(59,130,246,0.1);">&#9968;</div>
+      <div class="ac-info"><div class="ac-title">Vertical</div><div class="ac-sub">Total descent today</div></div>
+      <div class="ac-val">2,840m</div>
+    </div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(239,68,68,0.08);">&#128168;</div>
+      <div class="ac-info"><div class="ac-title">Top Speed</div><div class="ac-sub">Max recorded today</div></div>
+      <div class="ac-val">54 km/h</div>
+    </div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(34,197,94,0.08);">&#9201;</div>
+      <div class="ac-info"><div class="ac-title">Lift Time</div><div class="ac-sub">Waiting + riding</div></div>
+      <div class="ac-val">1:18</div>
+    </div>
+    <div class="sec" style="margin-top:4px;"><div class="sec-bar"></div>Recent Runs</div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(34,197,94,0.08);">
+        <div style="width:16px;height:16px;background:#22C55E;border-radius:50%;"></div>
+      </div>
+      <div class="ac-info"><div class="ac-title">Bonascre</div><div class="ac-sub">14:23 &bull; 2m 18s &bull; 42 km/h max</div></div>
+    </div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(59,130,246,0.08);">
+        <div style="width:16px;height:16px;background:#3B82F6;border-radius:3px;"></div>
+      </div>
+      <div class="ac-info"><div class="ac-title">Saquet</div><div class="ac-sub">14:08 &bull; 3m 45s &bull; 54 km/h max</div></div>
+    </div>
+    <div class="activity-card">
+      <div class="ac-icon" style="background:rgba(239,68,68,0.08);">
+        <div style="width:16px;height:16px;background:#EF4444;border-radius:3px;transform:rotate(45deg);"></div>
+      </div>
+      <div class="ac-info"><div class="ac-title">Face Nord</div><div class="ac-sub">13:45 &bull; 4m 12s &bull; 48 km/h max</div></div>
+    </div>
+  </div>
+</div>
+<div class="phone-label">2. My Day – Live tracking, speed, vertical, run log</div>
+</div>
+
+<!-- ═══ 3: PROFILE + SETTINGS ═══ -->
+<div>
+<div class="phone P3">
+  <div class="profile-hero">
+    <div class="ph-avatar">&#129399;</div>
+    <div class="ph-name">Alex Street</div>
+    <div class="ph-email">alex@example.com</div>
+  </div>
+  <div class="scroll">
+    <div class="resort-card">
+      <div class="rc-name">Ax 3 Domaines</div>
+      <div class="rc-loc">Pyrenees, France &bull; Season Pass</div>
+      <div class="rc-btn">&#x21C4; Switch resort</div>
+    </div>
+    <div class="menu-section">Pass & Alerts</div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(59,130,246,0.1);">&#127915;</div>
+      <div class="mi-label">My Pass</div><div class="mi-badge">Active</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(245,158,11,0.1);">&#128276;</div>
+      <div class="mi-label">Notifications</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(34,197,94,0.1);">&#9728;&#65039;</div>
+      <div class="mi-label">Conditions alerts</div><div class="mi-badge">On</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-section">App</div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(139,92,246,0.1);">&#127912;</div>
+      <div class="mi-label">Appearance</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(6,182,212,0.1);">&#128200;</div>
+      <div class="mi-label">Units</div><div style="font-size:12px;color:#64748B">Metric</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(100,116,139,0.1);">&#128274;</div>
+      <div class="mi-label">Privacy</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:rgba(100,116,139,0.1);">&#128172;</div>
+      <div class="mi-label">Send feedback</div><div class="mi-arrow">&#x203A;</div>
+    </div>
+  </div>
+</div>
+<div class="phone-label">3. Profile & Settings – Resort switcher, alerts config, account</div>
+</div>
+
+<!-- ═══ 4: FAVOURITES + LOGBOOK ═══ -->
+<div>
+<div class="phone P4">
+  <div class="hdr"><div class="hdr-t">My Mountain</div></div>
+  <div class="tabs">
+    <div class="tab active">Favourites</div>
+    <div class="tab">Logbook</div>
+  </div>
+  <div class="scroll">
+    <div class="fav-card">
+      <div class="fav-marker"><div style="width:22px;height:22px;background:#EF4444;border-radius:3px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(-45deg);font-size:9px;font-weight:900;color:#fff;">&#9670;</span></div></div>
+      <div class="fav-info">
+        <div class="fav-name">Face Nord</div>
+        <div class="fav-meta">Red &bull; 2300m &bull; Advanced</div>
+        <div class="fav-status"><span class="badge b-open" style="padding:2px 8px;font-size:10px;">Open</span></div>
+      </div>
+      <div class="fav-heart">&#10084;&#65039;</div>
+    </div>
+    <div class="fav-card">
+      <div class="fav-marker"><div style="width:22px;height:22px;background:#334155;border-radius:3px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(-45deg);font-size:9px;font-weight:900;color:#fff;">&#9670;</span></div></div>
+      <div class="fav-info">
+        <div class="fav-name">Gypaete</div>
+        <div class="fav-meta">Black &bull; 2300m &bull; Expert</div>
+        <div class="fav-status"><span class="badge b-open" style="padding:2px 8px;font-size:10px;">Open</span></div>
+      </div>
+      <div class="fav-heart">&#10084;&#65039;</div>
+    </div>
+    <div class="fav-card">
+      <div class="fav-marker"><div style="width:22px;height:22px;background:#3B82F6;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;">&#9632;</div></div>
+      <div class="fav-info">
+        <div class="fav-name">Saquet</div>
+        <div class="fav-meta">Blue &bull; 2000m &bull; Intermediate</div>
+        <div class="fav-status"><span class="badge b-open" style="padding:2px 8px;font-size:10px;">Open</span></div>
+      </div>
+      <div class="fav-heart">&#10084;&#65039;</div>
+    </div>
+    <div style="height:1px;background:#E2E8F0;margin:12px 0;"></div>
+    <div style="font-size:13px;font-weight:800;color:#0A1628;margin-bottom:8px;">Season Stats</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div style="padding:12px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;text-align:center;">
+        <div style="font-size:24px;font-weight:900;color:#3B82F6;">42</div>
+        <div style="font-size:10px;color:#94A3B8;font-weight:700;">DAYS SKIED</div>
+      </div>
+      <div style="padding:12px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;text-align:center;">
+        <div style="font-size:24px;font-weight:900;color:#3B82F6;">186km</div>
+        <div style="font-size:10px;color:#94A3B8;font-weight:700;">TOTAL DISTANCE</div>
+      </div>
+      <div style="padding:12px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;text-align:center;">
+        <div style="font-size:24px;font-weight:900;color:#3B82F6;">47k</div>
+        <div style="font-size:10px;color:#94A3B8;font-weight:700;">VERTICAL (m)</div>
+      </div>
+      <div style="padding:12px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;text-align:center;">
+        <div style="font-size:24px;font-weight:900;color:#3B82F6;">68</div>
+        <div style="font-size:10px;color:#94A3B8;font-weight:700;">KM/H TOP SPEED</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="phone-label">4. My Mountain – Favourite runs + season stats</div>
+</div>
+
+<!-- ═══ 5: SOCIAL / GROUP ═══ -->
+<div>
+<div class="phone P5">
+  <div class="hdr"><div class="hdr-t">Group</div><button class="hdr-btn">+</button></div>
+  <div class="scroll">
+    <div class="group-card">
+      <div class="gc-title">Weekend Crew</div>
+      <div class="gc-meta">4 members &bull; Last active today</div>
+      <div class="gc-avatars">
+        <div class="gc-av gc-av-1">&#129399;</div>
+        <div class="gc-av gc-av-2">&#128587;</div>
+        <div class="gc-av gc-av-3">&#129401;</div>
+        <div class="gc-av gc-av-4">&#128590;</div>
+      </div>
+      <div class="gc-map">
+        Live locations on piste
+        <div class="gc-pin" style="top:30%;left:40%;background:#8B5CF6;border-color:#8B5CF6;box-shadow:0 0 6px #8B5CF6;"></div>
+        <div class="gc-pin" style="top:50%;left:55%;background:#06B6D4;border-color:#06B6D4;box-shadow:0 0 6px #06B6D4;"></div>
+        <div class="gc-pin" style="top:25%;left:65%;background:#F59E0B;border-color:#F59E0B;box-shadow:0 0 6px #F59E0B;"></div>
+        <div class="gc-pin" style="top:60%;left:35%;background:#EF4444;border-color:#EF4444;box-shadow:0 0 6px #EF4444;"></div>
+      </div>
+    </div>
+
+    <div class="sec-title">On Mountain Now</div>
+    <div class="friend-row">
+      <div class="fr-av gc-av-2">&#128587;</div>
+      <div style="flex:1"><div class="fr-name">Jamie</div><div class="fr-loc">Near TS Saquet</div></div>
+      <div class="fr-status fr-on"><div class="fr-dot" style="background:#22C55E;"></div>Skiing</div>
+    </div>
+    <div class="friend-row">
+      <div class="fr-av gc-av-3">&#129401;</div>
+      <div style="flex:1"><div class="fr-name">Sarah</div><div class="fr-loc">Base lodge</div></div>
+      <div class="fr-status fr-on"><div class="fr-dot" style="background:#F59E0B;"></div>Break</div>
+    </div>
+    <div class="friend-row">
+      <div class="fr-av gc-av-4">&#128590;</div>
+      <div style="flex:1"><div class="fr-name">Tom</div><div class="fr-loc">Gypaete run</div></div>
+      <div class="fr-status fr-on"><div class="fr-dot" style="background:#22C55E;"></div>Skiing</div>
+    </div>
+
+    <div class="sec-title">Offline</div>
+    <div class="friend-row" style="opacity:0.5;">
+      <div class="fr-av" style="background:#1E293B;">&#128100;</div>
+      <div style="flex:1"><div class="fr-name">Chris</div><div class="fr-loc">Last seen Mar 15</div></div>
+      <div class="fr-status fr-off"><div class="fr-dot" style="background:#475569;"></div>Offline</div>
+    </div>
+
+    <div class="msg-btn">&#128172; Group Chat</div>
+  </div>
+</div>
+<div class="phone-label">5. Group – Live friend locations, status, group chat</div>
+</div>
+
+</div>
+</body>
+</html>

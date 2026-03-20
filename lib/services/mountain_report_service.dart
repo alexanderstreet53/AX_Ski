@@ -10,48 +10,58 @@ class MountainReportService {
 
   final http.Client _client;
 
-  static const mountainReportUrl = 'https://www.glencoemountain.co.uk/snow-report/';
+  static const mountainReportUrl = 'https://www.ax.ski/fr/ouverture-pistes';
+  static const _mountainReportUrlEn = 'https://www.ax.ski/en/ouverture-pistes';
+  static const _requestHeaders = <String, String>{
+    // Prefer browser-like headers because some providers gate plain HTTP clients.
+    'User-Agent':
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language': 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7',
+    'Cache-Control': 'no-cache',
+  };
 
   Future<MountainReport> fetchLatest() async {
     // Avoid hanging indefinitely on poor connectivity.
     //
     // NOTE (Flutter Web):
     // Browsers block cross-origin HTML fetch unless the response includes CORS
-    // headers. The Cairngorm site does not, so we must use a proxy on web.
+    // headers. The Ax Ski site does not, so we must use a proxy on web.
     // Public proxies can be flaky; controller has a debug fixture fallback.
-    if (kIsWeb) {
-      final proxyUrl = 'https://cors.eu.org/$mountainReportUrl';
-      final resp = await _client.get(Uri.parse(proxyUrl)).timeout(const Duration(seconds: 10));
-      if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw Exception('Mountain report proxy HTTP ${resp.statusCode}');
+    // Proxy-first for consistency with web and better compatibility with
+    // bot-protected origin pages on mobile app requests.
+    final urls = <String>[
+      'https://cors.eu.org/$mountainReportUrl',
+      'https://cors.eu.org/$_mountainReportUrlEn',
+      mountainReportUrl,
+      _mountainReportUrlEn,
+    ];
+
+    Exception? lastError;
+    for (final url in urls) {
+      try {
+        final resp = await _client
+            .get(Uri.parse(url), headers: _requestHeaders)
+            .timeout(const Duration(seconds: 12));
+        if (resp.statusCode < 200 || resp.statusCode >= 300) {
+          lastError = Exception('Mountain report HTTP ${resp.statusCode} ($url)');
+          continue;
+        }
+        final report = parseFromHtml(resp.body);
+        if (report.runs.isNotEmpty || report.lifts.isNotEmpty) return report;
+        lastError = Exception('Mountain report parsed empty ($url)');
+      } catch (e) {
+        lastError = Exception('Mountain report fetch failed ($url): $e');
       }
-      return parseFromHtml(resp.body);
-    } else {
-      final resp = await _client.get(Uri.parse(mountainReportUrl)).timeout(const Duration(seconds: 10));
-      if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw Exception('Mountain report HTTP ${resp.statusCode}');
-      }
-      return parseFromHtml(resp.body);
     }
+
+    throw lastError ?? Exception('Mountain report unavailable');
   }
 
   MountainReport parseFromHtml(String html) {
     final doc = html_parser.parse(html);
 
-    final isGlencoe = doc.querySelector('table.snow-lift') != null ||
-        doc.querySelector('table[class*="snow-lift"]') != null ||
-        doc.querySelector('span')?.text.toLowerCase().contains('lift status') == true;
-
-    final List<LiftStatus> lifts;
-    final List<RunStatus> runs;
-
-    if (isGlencoe) {
-      lifts = _parseGlencoeLifts(doc);
-      runs = _parseGlencoeRuns(doc);
-    } else {
-      lifts = _parseCairngormLifts(doc);
-      runs = _parseCairngormRuns(doc);
-    }
+    final (runs, lifts) = _parseAxStatus(doc);
 
     return MountainReport(
       fetchedAtUtc: DateTime.now().toUtc(),
@@ -60,182 +70,234 @@ class MountainReportService {
     );
   }
 
-  List<LiftStatus> _parseCairngormLifts(dynamic doc) {
-    List<LiftStatus> lifts = const [];
-    final tables = doc.querySelectorAll('table.report-table');
-    for (final table in tables) {
-      final headerRow = table.querySelector('tr');
-      final headers = headerRow
-              ?.querySelectorAll('th')
-              .map((e) => e.text.trim().toLowerCase())
-              .where((t) => t.isNotEmpty)
-              .toList() ??
-          const [];
+  (List<RunStatus>, List<LiftStatus>) _parseAxStatus(dynamic doc) {
+    final entriesByKey = <String, _AxEntry>{};
 
-      if (headers.isEmpty) continue;
-      if (headers.first != 'lift') continue;
-      lifts = _parseCairngormLiftsTable(table);
-    }
-    return lifts;
-  }
+    final candidates = [
+      ...doc.querySelectorAll('tr'),
+      ...doc.querySelectorAll('li'),
+    ];
 
-  List<RunStatus> _parseCairngormRuns(dynamic doc) {
-    List<RunStatus> runs = const [];
-    final tables = doc.querySelectorAll('table.report-table');
-    for (final table in tables) {
-      final headerRow = table.querySelector('tr');
-      final headers = headerRow
-              ?.querySelectorAll('th')
-              .map((e) => e.text.trim().toLowerCase())
-              .where((t) => t.isNotEmpty)
-              .toList() ??
-          const [];
+    for (final row in candidates) {
+      final status = _statusFromElement(row);
+      if (status == null) continue;
 
-      if (headers.isEmpty) continue;
-      if (headers.first != 'run') continue;
-      runs = _parseCairngormRunsTable(table);
-    }
-    return runs;
-  }
-
-  List<LiftStatus> _parseCairngormLiftsTable(dynamic table) {
-    final rows = table.querySelectorAll('tr').skip(1);
-    final out = <LiftStatus>[];
-    for (final row in rows) {
-      final tds = row.querySelectorAll('td');
-      if (tds.length < 2) continue;
-
-      final name = (tds[0].querySelector('b')?.text ?? tds[0].text).trim();
-      final statusSpan = tds[1].querySelector('span');
-      final statusText = (statusSpan?.text ?? tds[1].text).trim().toLowerCase();
-      final statusClass = (statusSpan?.attributes['class'] ?? '').toLowerCase();
-
+      final name = _rowName(row);
       if (name.isEmpty) continue;
+      if (_isLegendLabel(name)) continue;
 
-      // Normalize to a 3-state lift status: open / expected / closed.
-      final classTokens = statusClass.split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toSet();
-      final text = statusText;
+      final section = _sectionTypeForRow(row);
+      final isLift = section == _AxSectionType.lift || (section == null && _looksLikeLiftName(name));
 
-      final LiftOperatingStatus status;
-      if (classTokens.contains('open') || text.contains('open')) {
-        status = LiftOperatingStatus.open;
-      } else if (classTokens.contains('expected') || text.contains('expected')) {
-        status = LiftOperatingStatus.expected;
-      } else {
-        status = LiftOperatingStatus.closed;
+      final key = '${isLift ? 'lift' : 'run'}:${_normalize(name)}';
+      final existing = entriesByKey[key];
+      if (existing == null || _preferAxStatus(status, existing.status)) {
+        entriesByKey[key] = _AxEntry(name: name, status: status, isLift: isLift);
       }
-
-      out.add(LiftStatus(name: name, status: status));
     }
-    return out;
-  }
 
-  List<RunStatus> _parseCairngormRunsTable(dynamic table) {
-    final rows = table.querySelectorAll('tr').skip(1);
-    final out = <RunStatus>[];
-    for (final row in rows) {
-      final tds = row.querySelectorAll('td');
-      if (tds.length < 2) continue;
+    final runs = <RunStatus>[];
+    final lifts = <LiftStatus>[];
 
-      final name = (tds[0].querySelector('b')?.text ?? tds[0].text).trim();
-      final statusSpan = tds[1].querySelector('span');
-      final statusText = (statusSpan?.text ?? tds[1].text).trim().toLowerCase();
-      final statusClass = (statusSpan?.attributes['class'] ?? '').toLowerCase();
-      final isOpen = statusClass.contains('open') || statusText.contains('open');
-      final status = isOpen ? RunOpenStatus.open : RunOpenStatus.closed;
-
-      // Difficulty appears either in a separate column or via an icon class
-      // like: <i class="... intermediate"></i>.
-      var difficultyRaw = tds.length >= 3 ? tds[2].text : '';
-      final iconClass = (tds[0].querySelector('i')?.attributes['class'] ?? '').toLowerCase();
-      // IMPORTANT: class="icon-difficulty ..." contains "difficult" as a substring,
-      // so we must match whole class tokens, not substring contains().
-      final Set<String> iconTokens =
-          iconClass.split(RegExp(r'\s+')).where((String t) => t.isNotEmpty).toSet();
-      if (iconTokens.contains('easy')) difficultyRaw = 'easy';
-      if (iconTokens.contains('intermediate')) difficultyRaw = 'intermediate';
-      if (iconTokens.contains('difficult') || iconTokens.contains('very-difficult')) difficultyRaw = 'difficult';
-      if (iconTokens.contains('expert')) difficultyRaw = 'expert';
-      final difficulty = parseDifficulty(difficultyRaw);
-
-      if (name.isEmpty) continue;
-      out.add(RunStatus(name: name, status: status, difficulty: difficulty));
+    for (final e in entriesByKey.values) {
+      if (e.isLift) {
+        lifts.add(LiftStatus(name: e.name, status: _liftStatusFor(e.status)));
+      } else {
+        runs.add(
+          RunStatus(
+            name: e.name,
+            status: _runStatusFor(e.status),
+            difficulty: RunDifficulty.unknown,
+          ),
+        );
+      }
     }
-    return out;
+
+    return (runs, lifts);
   }
 
-  LiftOperatingStatus _liftStatusFromGlencoeImageSrc(String src) {
-    final s = src.trim().toLowerCase();
-    if (s.endsWith('/1.jpg') || s.endsWith('1.jpg')) return LiftOperatingStatus.open;
-    if (s.endsWith('/2.jpg') || s.endsWith('2.jpg')) return LiftOperatingStatus.expected;
-    return LiftOperatingStatus.closed;
+  bool _preferAxStatus(_AxStatus next, _AxStatus prev) {
+    int rank(_AxStatus s) => switch (s) {
+          _AxStatus.open => 2,
+          _AxStatus.expected => 1,
+          _AxStatus.closed => 0,
+        };
+    return rank(next) > rank(prev);
   }
 
-  RunOpenStatus _runStatusFromGlencoeImageSrc(String src) {
-    final s = src.trim().toLowerCase();
-    if (s.endsWith('/1.jpg') || s.endsWith('1.jpg')) return RunOpenStatus.open;
-    if (s.endsWith('/2.jpg') || s.endsWith('2.jpg')) return RunOpenStatus.expected;
-    return RunOpenStatus.closed;
-  }
-
-  RunDifficulty _difficultyFromGlencoeColorName(String raw) {
-    final v = raw.trim().toLowerCase();
-    return switch (v) {
-      'green' => RunDifficulty.easy,
-      'blue' => RunDifficulty.intermediate,
-      'red' => RunDifficulty.difficult,
-      'black' => RunDifficulty.expert,
-      _ => RunDifficulty.unknown,
+  RunOpenStatus _runStatusFor(_AxStatus status) {
+    return switch (status) {
+      _AxStatus.open => RunOpenStatus.open,
+      _AxStatus.expected => RunOpenStatus.expected,
+      _AxStatus.closed => RunOpenStatus.closed,
     };
   }
 
-  List<LiftStatus> _parseGlencoeLifts(dynamic doc) {
-    final table = doc.querySelector('table.snow-lift');
-    if (table == null) return const [];
+  LiftOperatingStatus _liftStatusFor(_AxStatus status) {
+    return switch (status) {
+      _AxStatus.open => LiftOperatingStatus.open,
+      _AxStatus.expected => LiftOperatingStatus.expected,
+      _AxStatus.closed => LiftOperatingStatus.closed,
+    };
+  }
 
-    final out = <LiftStatus>[];
-    final rows = table.querySelectorAll('tbody tr');
-    for (final row in rows) {
+  _AxStatus? _statusFromElement(dynamic element) {
+    for (final img in element.querySelectorAll('img')) {
+      final src = (img.attributes['src'] ?? '').trim();
+      final alt = (img.attributes['alt'] ?? '').trim();
+      final cls = (img.attributes['class'] ?? '').trim();
+      final status = _statusFromToken('$src $alt $cls');
+      if (status != null) return status;
+    }
+
+    final dataStatus = element.attributes['data-status'] ??
+        element.attributes['data-state'] ??
+        element.attributes['data-opening'];
+    if (dataStatus != null) {
+      final status = _statusFromToken(dataStatus);
+      if (status != null) return status;
+    }
+
+    final text = element.text;
+    return _statusFromToken(text);
+  }
+
+  _AxStatus? _statusFromToken(String raw) {
+    final v = raw.trim().toLowerCase();
+    if (v.isEmpty) return null;
+
+    if (v.contains('risk-of-closure') || v.contains('risque')) return _AxStatus.expected;
+    if (v.contains('should-open') || v.contains('prevision') || v.contains('pr\u00e9vision')) {
+      return _AxStatus.expected;
+    }
+    if (v.contains('arret-momentane') || v.contains('arr\u00eat') || v.contains('arret')) {
+      return _AxStatus.expected;
+    }
+    if (v.contains('closed') || v.contains('ferme') || v.contains('ferm\u00e9')) return _AxStatus.closed;
+    if (v.contains('open') || v.contains('ouvert')) return _AxStatus.open;
+
+    return null;
+  }
+
+  String _rowName(dynamic row) {
       final tds = row.querySelectorAll('td');
-      if (tds.length < 2) continue;
-
-      final name = tds[0].text.trim();
-      if (name.isEmpty) continue;
-
-      final imgSrc = (tds[1].querySelector('img')?.attributes['src'] ?? '').trim();
-      final status = imgSrc.isEmpty ? LiftOperatingStatus.closed : _liftStatusFromGlencoeImageSrc(imgSrc);
-
-      out.add(LiftStatus(name: name, status: status));
+    if (tds.isNotEmpty) {
+      final raw = (tds.first.querySelector('b')?.text ?? tds.first.text);
+      final cleaned = _cleanLabel(raw);
+      if (cleaned.isNotEmpty) return cleaned;
     }
-    return out;
+
+    final th = row.querySelector('th');
+    if (th != null) {
+      final cleaned = _cleanLabel(th.text);
+      if (cleaned.isNotEmpty) return cleaned;
+    }
+
+    return _stripStatusLabels(row.text);
   }
 
-  List<RunStatus> _parseGlencoeRuns(dynamic doc) {
-    // Glencoe renders runs in 2 side-by-side <table>s; each row has:
-    // - name in first <td>
-    // - difficulty + status image in second <td>
-    final tables = doc.querySelectorAll('div.col-xs-12.col-sm-6.col-md-6 > table');
-    final out = <RunStatus>[];
-
-    for (final table in tables) {
-      for (final row in table.querySelectorAll('tr')) {
-        final tds = row.querySelectorAll('td');
-        if (tds.length < 2) continue;
-
-        final name = tds[0].text.trim();
-        if (name.isEmpty) continue;
-
-        final diffText = (tds[1].querySelector('span')?.text ?? '').trim();
-        final difficulty = _difficultyFromGlencoeColorName(diffText);
-
-        final imgSrc = (tds[1].querySelector('img')?.attributes['src'] ?? '').trim();
-        final status = imgSrc.isEmpty ? RunOpenStatus.closed : _runStatusFromGlencoeImageSrc(imgSrc);
-
-        out.add(RunStatus(name: name, status: status, difficulty: difficulty));
+  _AxSectionType? _sectionTypeForRow(dynamic row) {
+    dynamic? table;
+    dynamic? cursor = row.parent;
+    while (cursor != null) {
+      if (cursor.localName == 'table') {
+        table = cursor;
+        break;
       }
+      cursor = cursor.parent;
     }
 
-    return out;
+    String headerText = '';
+    if (table != null) {
+      final headers = table.querySelectorAll('th').map((e) => e.text).join(' ');
+      headerText = _cleanLabel(headers).toLowerCase();
+    }
+
+    final classBlob = [
+      row.attributes['class'] ?? '',
+      if (table != null) table.attributes['class'] ?? '',
+    ].join(' ');
+    final classText = classBlob.toLowerCase();
+
+    if (headerText.contains('remont') || headerText.contains('lift') || classText.contains('remont')) {
+      return _AxSectionType.lift;
+    }
+    if (headerText.contains('piste') || headerText.contains('run') || classText.contains('piste')) {
+      return _AxSectionType.run;
+    }
+
+    return null;
   }
+
+  bool _looksLikeLiftName(String name) {
+    final n = name.toLowerCase();
+    final hasTcToken = RegExp(r'(^|[^a-z0-9])tc([^a-z0-9]|$)').hasMatch(n);
+    return n.contains('t\u00e9l\u00e9si\u00e8ge') ||
+        n.contains('telesiege') ||
+        n.contains('t\u00e9l\u00e9corde') ||
+        n.contains('telecorde') ||
+        hasTcToken ||
+        n.contains('tele ski') ||
+        n.contains('t\u00e9l\u00e9ski') ||
+        n.contains('teleski') ||
+        n.contains('t\u00e9l\u00e9cabine') ||
+        n.contains('telecabine') ||
+        n.contains('t\u00e9l\u00e9ph\u00e9rique') ||
+        n.contains('telepherique') ||
+        n.contains('funiculaire') ||
+        n.contains('funicular') ||
+        n.contains('chair') ||
+        n.contains('lift') ||
+        n.contains('gondola') ||
+        n.contains('drag') ||
+        n.contains('remont');
+  }
+
+  bool _isLegendLabel(String name) {
+    final v = _cleanLabel(name).toLowerCase();
+    return v == 'ouvert' ||
+        v == 'ferm\u00e9' ||
+        v == 'ferme' ||
+        v == 'risque de fermeture' ||
+        v == "pr\u00e9vision d'ouverture" ||
+        v == "prevision d'ouverture" ||
+        v == 'arr\u00eat momentan\u00e9' ||
+        v == 'arret momentane' ||
+        v == 'l\u00e9gende' ||
+        v == 'legende';
+  }
+
+  String _cleanLabel(String raw) => raw.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+  String _normalize(String raw) => raw.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '');
+
+  String _stripStatusLabels(String raw) {
+    var v = raw;
+    const labels = [
+      'ouvert',
+      'ferme',
+      'ferm\u00e9',
+      'risque de fermeture',
+      "prevision d'ouverture",
+      "pr\u00e9vision d'ouverture",
+      'arret momentane',
+      'arr\u00eat momentan\u00e9',
+    ];
+    for (final label in labels) {
+      v = v.replaceAll(RegExp('\\b${RegExp.escape(label)}\\b', caseSensitive: false), '');
+    }
+    return _cleanLabel(v);
+  }
+}
+
+enum _AxStatus { open, expected, closed }
+
+enum _AxSectionType { run, lift }
+
+class _AxEntry {
+  const _AxEntry({required this.name, required this.status, required this.isLift});
+  final String name;
+  final _AxStatus status;
+  final bool isLift;
 }
 

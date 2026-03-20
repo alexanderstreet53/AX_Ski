@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app/app_theme.dart';
+
 class GlencoeBottomNav extends StatelessWidget {
   const GlencoeBottomNav({
     super.key,
@@ -15,41 +17,28 @@ class GlencoeBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
-
     return SafeArea(
       top: false,
-      child: Material(
-        color: cs.surface,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Row(
-              children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(
-                    child: _NavItem(
-                      item: items[i],
-                      selected: i == selectedIndex,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        onSelect(i);
-                      },
-                      selectedColor: cs.onSurface,
-                      unselectedColor: cs.onSurfaceVariant,
-                      dotColor: cs.primary,
-                      textStyle: tt.labelSmall,
-                    ),
-                  ),
-              ],
-            ),
-          ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: SkiColors.bg.withValues(alpha: 0.92),
+          border: const Border(top: BorderSide(color: SkiColors.glassBorder)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Row(
+          children: [
+            for (var i = 0; i < items.length; i++)
+              Expanded(
+                child: _NavItem(
+                  item: items[i],
+                  selected: i == selectedIndex,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    onSelect(i);
+                  },
+                ),
+              ),
+          ],
         ),
       ),
     );
@@ -62,7 +51,6 @@ class GlencoeBottomNavItem {
     required this.icon,
     required this.selectedIcon,
   });
-
   final String label;
   final IconData icon;
   final IconData selectedIcon;
@@ -73,23 +61,14 @@ class _NavItem extends StatelessWidget {
     required this.item,
     required this.selected,
     required this.onTap,
-    required this.selectedColor,
-    required this.unselectedColor,
-    required this.dotColor,
-    required this.textStyle,
   });
 
   final GlencoeBottomNavItem item;
   final bool selected;
   final VoidCallback onTap;
-  final Color selectedColor;
-  final Color unselectedColor;
-  final Color dotColor;
-  final TextStyle? textStyle;
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? selectedColor : unselectedColor;
     final icon = selected ? item.selectedIcon : item.icon;
 
     return Semantics(
@@ -99,40 +78,34 @@ class _NavItem extends StatelessWidget {
       child: InkResponse(
         onTap: onTap,
         radius: 28,
-        splashColor: selectedColor.withValues(alpha: 0.08),
+        splashColor: SkiColors.violet.withValues(alpha: 0.12),
         highlightColor: Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+          decoration: BoxDecoration(
+            color: selected
+                ? SkiColors.violet.withValues(alpha: 0.12)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOutCubic,
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: selected ? 28 : 26,
-                ),
+              Icon(
+                icon,
+                color: selected ? SkiColors.violet : SkiColors.text3,
+                size: selected ? 22 : 20,
               ),
-              const SizedBox(height: 6),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOutCubic,
-                width: selected ? 5 : 0,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: dotColor,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
-              // Keep overall height stable even when dot hidden.
-              if (!selected) const SizedBox(height: 5),
-              // Tooltip-like accessible fallback; we visually hide labels Instagram-style.
-              ExcludeSemantics(
-                child: Offstage(
-                  offstage: true,
-                  child: Text(item.label, style: textStyle),
+              const SizedBox(height: 3),
+              Text(
+                item.label.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
+                  color: selected ? SkiColors.violet : SkiColors.text3,
                 ),
               ),
             ],
@@ -142,4 +115,3 @@ class _NavItem extends StatelessWidget {
     );
   }
 }
-

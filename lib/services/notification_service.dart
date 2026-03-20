@@ -10,8 +10,8 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
-  static const _channelId = 'glencoe_alerts';
-  static const _channelName = 'Glencoe alerts';
+  static const _channelId = 'ax_ski_alerts';
+  static const _channelName = 'Ax Ski alerts';
   static const _channelDesc = 'Ticket and conditions notifications';
 
   Future<void> init() async {

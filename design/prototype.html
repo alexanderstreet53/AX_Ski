@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=430, initial-scale=1">
+<title>Ax 3 Domaines – Design Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --deep-navy:    #0A1628;
+  --midnight:     #122040;
+  --slate:        #1A2D4D;
+  --electric:     #3B82F6;
+  --ice:          #38BDF8;
+  --mint:         #34D399;
+  --snow:         #F0F4FA;
+  --frost:        #E2E8F4;
+  --white:        #FFFFFF;
+  --text:         #0A1628;
+  --text-mid:     #4A5568;
+  --text-light:   #94A3B8;
+  --outline:      #CBD5E1;
+  --danger:       #FF6B6B;
+  --orange:       #FF7A00;
+  --green-run:    #22C55E;
+  --green-dark:   #16A34A;
+  --blue-run:     #3B82F6;
+  --blue-dark:    #2563EB;
+  --red-run:      #EF4444;
+  --red-dark:     #DC2626;
+  --black-run:    #1E293B;
+
+  --phone-w: 390px;
+  --phone-h: 844px;
+  --radius:  20px;
+  --radius-sm: 14px;
+  --radius-xs: 10px;
+}
+
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:#1a1a2e;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── PHONE ─── */
+.phone{
+  width:var(--phone-w);
+  height:var(--phone-h);
+  border-radius:44px;
+  overflow:hidden;
+  background:var(--snow);
+  position:relative;
+  box-shadow: 0 0 0 4px #222, 0 0 0 6px #444, 0 40px 80px rgba(0,0,0,0.5);
+  display:flex;
+  flex-direction:column;
+}
+
+/* ─── HEADER ─── */
+.header{
+  background:linear-gradient(135deg, var(--deep-navy), #162850, var(--midnight));
+  padding:52px 20px 14px;
+  position:relative;
+  flex-shrink:0;
+}
+.header::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--electric), var(--ice), transparent);
+  opacity:0.4;
+}
+.header-row{display:flex;align-items:center;gap:12px;}
+.header-logo{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg, rgba(59,130,246,0.3), rgba(56,189,248,0.15));
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.header-title{color:var(--white);font-weight:800;font-size:20px;letter-spacing:-0.3px;flex:1;}
+.header-actions{display:flex;gap:4px;}
+.header-btn{
+  width:36px;height:36px;border-radius:10px;border:none;
+  background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);
+  cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:background 0.15s;
+}
+.header-btn:hover{background:rgba(255,255,255,0.15);}
+
+/* ─── PAGES ─── */
+.page-area{flex:1;overflow-y:auto;overflow-x:hidden;}
+.page{display:none;min-height:100%;}
+.page.active{display:block;}
+.page-scroll{padding:16px;padding-bottom:20px;}
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav{
+  background:var(--deep-navy);
+  border-top:1px solid rgba(59,130,246,0.15);
+  display:flex;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  flex-shrink:0;
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 4px;border-radius:var(--radius-sm);cursor:pointer;
+  transition:all 0.2s ease;border:none;background:transparent;
+  color:rgba(255,255,255,0.35);font-family:inherit;
+}
+.nav-item:hover{color:rgba(255,255,255,0.6);}
+.nav-item.active{background:rgba(59,130,246,0.15);color:var(--ice);}
+.nav-icon{font-size:22px;line-height:1;}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:0.3px;}
+
+/* ─── CARDS ─── */
+.card{background:var(--white);border-radius:var(--radius);border:1px solid rgba(203,213,225,0.35);overflow:hidden;}
+.card + .card{margin-top:12px;}
+.card-dark{
+  background:linear-gradient(135deg, var(--deep-navy), #162850, var(--slate));
+  border:none;color:var(--white);box-shadow:0 8px 24px rgba(10,22,40,0.35);
+}
+
+/* ══════════════════════════════════════════════
+   MAP PAGE – REDESIGNED
+   ══════════════════════════════════════════════ */
+
+/* ── Stats dashboard ── */
+.map-stats{
+  background:linear-gradient(135deg, var(--deep-navy) 0%, #162850 50%, var(--slate) 100%);
+  padding:16px 16px 14px;
+  display:flex;
+  gap:10px;
+}
+.stat-card{
+  flex:1;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:12px;
+  text-align:center;
+}
+.stat-value{
+  font-size:28px;
+  font-weight:900;
+  color:var(--white);
+  line-height:1;
+  letter-spacing:-1px;
+}
+.stat-value span{
+  font-size:16px;
+  font-weight:600;
+  color:rgba(255,255,255,0.35);
+}
+.stat-label{
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:4px;
+}
+.stat-label.runs-label{color:var(--mint);}
+.stat-label.lifts-label{color:var(--ice);}
+.stat-label.snow-label{color:rgba(255,255,255,0.45);}
+
+/* ── Piste map ── */
+.map-image{
+  width:100%;
+  aspect-ratio:16/10;
+  background:linear-gradient(180deg, #c5d8c5 0%, #a8c4a0 30%, #8aaa82 60%, #ddd 100%);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-mid);font-size:14px;font-weight:600;
+  position:relative;overflow:hidden;
+}
+.map-image::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 20%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(ellipse 60% 30% at 30% 60%, rgba(200,220,200,0.4), transparent);
+}
+
+/* ── Segmented tab bar ── */
+.map-tabs{padding:10px 16px;}
+.map-tab-bar{
+  display:flex;
+  background:var(--deep-navy);
+  border-radius:16px;
+  padding:4px;
+  gap:4px;
+}
+.map-tab{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px;border-radius:12px;border:none;background:transparent;
+  color:rgba(255,255,255,0.4);font-family:inherit;font-size:13px;font-weight:800;
+  cursor:pointer;transition:all 0.2s;
+}
+.map-tab.active{
+  background:linear-gradient(135deg, var(--slate), rgba(59,130,246,0.15));
+  color:var(--white);
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.map-tab-icon{font-size:16px;}
+.map-tab.active .map-tab-icon{color:var(--ice);}
+
+/* ── Difficulty groups ── */
+.route-groups{padding:0 16px 16px;}
+
+.route-group{
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:10px;
+  background:var(--white);
+  border:1px solid rgba(203,213,225,0.2);
+  transition:box-shadow 0.2s;
+}
+.route-group.open{
+  box-shadow:0 4px 16px rgba(10,22,40,0.08);
+}
+.route-group-header{
+  display:flex;align-items:center;padding:0;cursor:pointer;gap:0;
+  transition:background 0.15s;
+}
+.route-group-header:hover{background:rgba(0,0,0,0.015);}
+
+/* Colored left edge on group */
+.group-color-edge{
+  width:5px;
+  align-self:stretch;
+  flex-shrink:0;
+}
+
+.group-content{
+  flex:1;
+  display:flex;
+  align-items:center;
+  padding:14px 14px 14px 12px;
+  gap:10px;
+}
+
+/* European piste marker shapes */
+.piste-marker{
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:12px;font-weight:900;color:white;
+}
+.marker-green{
+  background:var(--green-run);
+  border-radius:50%;
+}
+.marker-blue{
+  background:var(--blue-run);
+  border-radius:4px;
+}
+.marker-red{
+  background:var(--red-run);
+  border-radius:4px;
+  transform:rotate(45deg);
+}
+.marker-red span{transform:rotate(-45deg);}
+.marker-black{
+  background:var(--black-run);
+  border-radius:4px;
+  transform:rotate(45deg);
+}
+.marker-black span{transform:rotate(-45deg);}
+
+.route-group-label{
+  flex:1;
+  font-size:15px;
+  font-weight:800;
+  color:var(--text);
+}
+.route-count-wrap{
+  display:flex;align-items:center;gap:6px;
+}
+.route-count-bar{
+  width:48px;height:5px;
+  border-radius:3px;
+  background:rgba(0,0,0,0.06);
+  overflow:hidden;
+}
+.route-count-fill{
+  height:100%;
+  border-radius:3px;
+  transition:width 0.3s ease;
+}
+.route-count{
+  font-size:13px;
+  font-weight:900;
+  color:var(--text);
+  min-width:32px;
+  text-align:right;
+}
+.route-chevron{
+  color:var(--text-light);
+  font-size:12px;
+  transition:transform 0.25s ease;
+  margin-right:14px;
+}
+.route-group.open .route-chevron{transform:rotate(180deg);}
+
+/* route list */
+.route-list{
+  display:none;
+  padding:2px 12px 10px;
+}
+.route-group.open .route-list{display:block;}
+
+.route-row{
+  display:flex;align-items:center;
+  padding:10px 10px;
+  border-radius:12px;
+  margin-bottom:4px;
+  gap:10px;
+  transition:all 0.15s;
+  cursor:pointer;
+}
+.route-row:hover{background:var(--snow);}
+.route-row:last-child{margin-bottom:0;}
+
+.route-marker-sm{
+  width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:9px;font-weight:900;color:white;
+}
+.marker-sm-green{background:var(--green-run);border-radius:50%;}
+.marker-sm-blue{background:var(--blue-run);border-radius:3px;}
+.marker-sm-red{background:var(--red-run);border-radius:3px;transform:rotate(45deg);}
+.marker-sm-red span{transform:rotate(-45deg);display:block;}
+.marker-sm-black{background:var(--black-run);border-radius:3px;transform:rotate(45deg);}
+.marker-sm-black span{transform:rotate(-45deg);display:block;}
+.marker-sm-lift{
+  background:var(--orange);border-radius:50%;
+  font-size:11px;
+}
+
+.route-name{
+  flex:1;font-size:14px;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.route-status{
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  white-space:nowrap;letter-spacing:0.2px;
+}
+.status-open{
+  background:rgba(34,197,94,0.1);color:var(--green-dark);
+  border:1px solid rgba(34,197,94,0.25);
+}
+.status-closed{
+  background:rgba(148,163,184,0.1);color:#64748B;
+  border:1px solid rgba(148,163,184,0.2);
+}
+.status-expected{
+  background:rgba(255,122,0,0.08);color:var(--orange);
+  border:1px solid rgba(255,122,0,0.2);
+}
+
+/* Lifts list (flat, no groups) */
+.lifts-list{
+  padding:0 16px 16px;
+  display:none;
+}
+.lifts-list.active{display:block;}
+.lift-row{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border-radius:14px;
+  background:var(--white);
+  border:1px solid rgba(203,213,225,0.2);
+  margin-bottom:8px;
+  gap:10px;
+  transition:all 0.15s;
+  cursor:pointer;
+}
+.lift-row:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(255,122,0,0.08);}
+.lift-icon{
+  width:32px;height:32px;
+  border-radius:10px;
+  background:linear-gradient(135deg, rgba(255,122,0,0.12), rgba(255,122,0,0.05));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.lift-name{
+  flex:1;font-size:14px;font-weight:700;color:var(--text);
+}
+.lift-type{
+  font-size:11px;color:var(--text-light);font-weight:600;
+}
+
+/* ══════════════════════════════════════════════
+   WEATHER PAGE (kept from previous)
+   ══════════════════════════════════════════════ */
+.weather-hero{padding:22px;border-radius:var(--radius);}
+.weather-location{display:flex;align-items:center;gap:4px;color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:14px;}
+.weather-next{font-size:11px;font-weight:700;color:var(--ice);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.weather-temp{font-size:56px;font-weight:800;color:var(--white);letter-spacing:-3px;line-height:1;margin-bottom:4px;}
+.weather-summary{font-size:16px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:6px;}
+.weather-freezing{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.6);font-size:14px;}
+.weather-icon-wrap{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;}
+.weather-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.weather-pill{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);font-size:12px;font-weight:600;color:rgba(255,255,255,0.75);}
+.weather-pill-icon{color:rgba(56,189,248,0.7);font-size:13px;}
+.section-title{display:flex;align-items:center;gap:8px;margin:18px 0 10px;}
+.section-bar{width:4px;height:18px;border-radius:2px;background:var(--electric);}
+.section-label{font-size:14px;font-weight:800;color:var(--text);letter-spacing:0.3px;}
+.forecast-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.forecast-row::-webkit-scrollbar{display:none;}
+.forecast-tile{min-width:108px;padding:12px;border-radius:18px;background:var(--white);border:1px solid rgba(203,213,225,0.25);display:flex;flex-direction:column;gap:6px;flex-shrink:0;cursor:pointer;transition:all 0.2s;}
+.forecast-tile:hover{border-color:var(--electric);transform:translateY(-1px);}
+.forecast-tile.selected{border:2px solid var(--electric);box-shadow:0 4px 16px rgba(59,130,246,0.2);}
+.tile-label{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(59,130,246,0.1);color:var(--text);align-self:flex-start;}
+.tile-label.selected-label{background:rgba(59,130,246,0.18);}
+.tile-icon{font-size:24px;color:var(--electric);}
+.tile-temp{font-size:15px;font-weight:800;color:var(--text);}
+.tile-sub{font-size:11px;color:var(--text-mid);}
+.tile-footer{display:flex;justify-content:space-between;font-size:11px;margin-top:auto;}
+.tile-footer-left{color:var(--electric);font-weight:700;}
+.tile-footer-right{color:var(--text-light);}
+
+/* ══════════════════════════════════════════════
+   WEBCAMS PAGE
+   ══════════════════════════════════════════════ */
+.webcam-card{border-radius:var(--radius);overflow:hidden;margin-bottom:12px;border:1px solid rgba(203,213,225,0.25);background:var(--white);}
+.webcam-header{background:linear-gradient(90deg, var(--deep-navy), var(--midnight));padding:12px 14px;display:flex;align-items:center;gap:8px;}
+.webcam-header-icon{color:rgba(56,189,248,0.7);font-size:15px;}
+.webcam-header-label{color:var(--white);font-size:14px;font-weight:800;}
+.webcam-feed{aspect-ratio:16/9;background:linear-gradient(135deg, #1a1a2e, #2a2a4a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:13px;}
+
+/* ══════════════════════════════════════════════
+   TICKETS PAGE
+   ══════════════════════════════════════════════ */
+.ticket-section{background:var(--white);border-radius:var(--radius);border:1px solid rgba(203,213,225,0.3);padding:16px;margin-bottom:12px;}
+.ticket-section-title{font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.ticket-section-sub{font-size:12px;color:var(--text-mid);margin-bottom:14px;}
+.ticket-status-row{display:flex;align-items:center;gap:12px;}
+.ticket-status-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg, var(--deep-navy), var(--slate));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ticket-status-text{font-size:14px;color:var(--text);font-weight:600;}
+.toggle-row{display:flex;align-items:center;padding:10px 0;}
+.toggle-row + .toggle-row{border-top:1px solid rgba(203,213,225,0.3);}
+.toggle-info{flex:1;}
+.toggle-title{font-size:14px;font-weight:700;color:var(--text);}
+.toggle-sub{font-size:12px;color:var(--text-mid);margin-top:2px;}
+.toggle{width:48px;height:28px;border-radius:14px;background:var(--outline);position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;border:none;}
+.toggle.on{background:var(--electric);}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,0.15);transition:transform 0.2s;}
+.toggle.on::after{transform:translateX(20px);}
+.slider-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(203,213,225,0.3);}
+.slider-info{flex:1;}
+.slider-track{width:140px;height:6px;border-radius:3px;background:rgba(59,130,246,0.12);position:relative;}
+.slider-fill{height:100%;width:33%;border-radius:3px;background:var(--electric);}
+.slider-thumb{width:18px;height:18px;border-radius:50%;background:var(--electric);border:3px solid var(--white);box-shadow:0 1px 4px rgba(0,0,0,0.15);position:absolute;top:50%;left:33%;transform:translate(-50%,-50%);}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-top:8px;}
+.cal-header{font-size:11px;font-weight:700;color:var(--text-light);padding:8px 0 4px;}
+.cal-day{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--text);margin:0 auto;cursor:pointer;transition:all 0.15s;}
+.cal-day:hover{background:var(--frost);}
+.cal-day.selected{background:var(--electric);color:var(--white);font-weight:700;}
+.cal-day.today{border:2px solid var(--electric);font-weight:700;}
+.cal-day.other-month{color:var(--text-light);}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:16px;background:var(--electric);color:var(--white);font-family:inherit;font-size:15px;font-weight:800;border:none;cursor:pointer;transition:all 0.15s;}
+.btn-primary:hover{background:#2563EB;transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,130,246,0.3);}
+
+.flex-between{display:flex;justify-content:space-between;align-items:center;}
+.text-ice{color:var(--ice);}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- HEADER -->
+  <div class="header" id="header">
+    <div class="header-row">
+      <div class="header-logo">&#9978;</div>
+      <div class="header-title" id="header-title">Resort Map</div>
+      <div class="header-actions">
+        <button class="header-btn" title="Refresh">&#x21bb;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-area">
+
+    <!-- ════ MAP PAGE ════ -->
+    <div class="page active" id="page-map">
+
+      <!-- Stats dashboard -->
+      <div class="map-stats">
+        <div class="stat-card">
+          <div class="stat-value">18<span>/34</span></div>
+          <div class="stat-label runs-label">Runs open</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8<span>/12</span></div>
+          <div class="stat-label lifts-label">Lifts open</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">45<span>cm</span></div>
+          <div class="stat-label snow-label">Snow base</div>
+        </div>
+      </div>
+
+      <!-- Piste map -->
+      <div class="map-image">
+        <span style="position:relative;z-index:1">&#9968; Piste Map</span>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="map-tabs">
+        <div class="map-tab-bar">
+          <button class="map-tab active" onclick="switchMapTab('runs')">
+            <span class="map-tab-icon">&#9975;</span> Runs <b>18/34</b>
+          </button>
+          <button class="map-tab" onclick="switchMapTab('lifts')">
+            <span class="map-tab-icon">&#128737;</span> Lifts <b>8/12</b>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── RUNS TAB ── -->
+      <div class="route-groups" id="runs-tab">
+
+        <!-- Green -->
+        <div class="route-group open" onclick="this.classList.toggle('open')">
+          <div class="route-group-header">
+            <div class="group-color-edge" style="background:var(--green-run)"></div>
+            <div class="group-content">
+              <div class="piste-marker marker-green">&#9679;</div>
+              <div class="route-group-label">Green</div>
+              <div class="route-count-wrap">
+                <div class="route-count-bar"><div class="route-count-fill" style="width:62%;background:var(--green-run)"></div></div>
+                <div class="route-count">5/8</div>
+              </div>
+            </div>
+            <div class="route-chevron">&#x25BC;</div>
+          </div>
+          <div class="route-list">
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-green"></div>
+              <div class="route-name">Bonascre</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-green"></div>
+              <div class="route-name">Petite Ourse</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-green"></div>
+              <div class="route-name">Prat Mataou</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-green"></div>
+              <div class="route-name">Laousel</div>
+              <div class="route-status status-closed">Closed</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-green"></div>
+              <div class="route-name">Chalet Mataou</div>
+              <div class="route-status status-expected">Expected</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blue -->
+        <div class="route-group" onclick="this.classList.toggle('open')">
+          <div class="route-group-header">
+            <div class="group-color-edge" style="background:var(--blue-run)"></div>
+            <div class="group-content">
+              <div class="piste-marker marker-blue">&#9632;</div>
+              <div class="route-group-label">Blue</div>
+              <div class="route-count-wrap">
+                <div class="route-count-bar"><div class="route-count-fill" style="width:58%;background:var(--blue-run)"></div></div>
+                <div class="route-count">7/12</div>
+              </div>
+            </div>
+            <div class="route-chevron">&#x25BC;</div>
+          </div>
+          <div class="route-list">
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-blue"></div>
+              <div class="route-name">Saquet</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-blue"></div>
+              <div class="route-name">Campels</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-blue"></div>
+              <div class="route-name">Manseille</div>
+              <div class="route-status status-expected">Expected</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-blue"></div>
+              <div class="route-name">Rebenty</div>
+              <div class="route-status status-closed">Closed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Red -->
+        <div class="route-group" onclick="this.classList.toggle('open')">
+          <div class="route-group-header">
+            <div class="group-color-edge" style="background:var(--red-run)"></div>
+            <div class="group-content">
+              <div class="piste-marker marker-red"><span>&#9670;</span></div>
+              <div class="route-group-label">Red</div>
+              <div class="route-count-wrap">
+                <div class="route-count-bar"><div class="route-count-fill" style="width:40%;background:var(--red-run)"></div></div>
+                <div class="route-count">4/10</div>
+              </div>
+            </div>
+            <div class="route-chevron">&#x25BC;</div>
+          </div>
+          <div class="route-list">
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-red"><span></span></div>
+              <div class="route-name">Face Nord</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-red"><span></span></div>
+              <div class="route-name">Llebres</div>
+              <div class="route-status status-closed">Closed</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-red"><span></span></div>
+              <div class="route-name">Couillade</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Black -->
+        <div class="route-group" onclick="this.classList.toggle('open')">
+          <div class="route-group-header">
+            <div class="group-color-edge" style="background:var(--black-run)"></div>
+            <div class="group-content">
+              <div class="piste-marker marker-black"><span>&#9670;</span></div>
+              <div class="route-group-label">Black</div>
+              <div class="route-count-wrap">
+                <div class="route-count-bar"><div class="route-count-fill" style="width:50%;background:var(--black-run)"></div></div>
+                <div class="route-count">2/4</div>
+              </div>
+            </div>
+            <div class="route-chevron">&#x25BC;</div>
+          </div>
+          <div class="route-list">
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-black"><span></span></div>
+              <div class="route-name">Gypaete</div>
+              <div class="route-status status-open">Open</div>
+            </div>
+            <div class="route-row">
+              <div class="route-marker-sm marker-sm-black"><span></span></div>
+              <div class="route-name">Saquet Noir</div>
+              <div class="route-status status-closed">Closed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIFTS TAB ── -->
+      <div class="lifts-list" id="lifts-tab">
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">TC Bonascre</div>
+            <div class="lift-type">Telecabine</div>
+          </div>
+          <div class="route-status status-open">Open</div>
+        </div>
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">TS Saquet</div>
+            <div class="lift-type">Telesiege</div>
+          </div>
+          <div class="route-status status-open">Open</div>
+        </div>
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">TS Campels</div>
+            <div class="lift-type">Telesiege</div>
+          </div>
+          <div class="route-status status-open">Open</div>
+        </div>
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">TK Llebres</div>
+            <div class="lift-type">Teleski</div>
+          </div>
+          <div class="route-status status-expected">Expected</div>
+        </div>
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">TS Tute</div>
+            <div class="lift-type">Telesiege</div>
+          </div>
+          <div class="route-status status-closed">Closed</div>
+        </div>
+        <div class="lift-row">
+          <div class="lift-icon">&#128737;</div>
+          <div style="flex:1">
+            <div class="lift-name">Tapis Bulle</div>
+            <div class="lift-type">Tapis roulant</div>
+          </div>
+          <div class="route-status status-open">Open</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ════ WEBCAMS PAGE ════ -->
+    <div class="page" id="page-cams">
+      <div class="page-scroll">
+        <div class="webcam-card">
+          <div class="webcam-header"><span class="webcam-header-icon">&#127909;</span><span class="webcam-header-label">Bonascre</span></div>
+          <div class="webcam-feed">Webcam feed</div>
+        </div>
+        <div class="webcam-card">
+          <div class="webcam-header"><span class="webcam-header-icon">&#127909;</span><span class="webcam-header-label">Saquet 2000</span></div>
+          <div class="webcam-feed">Webcam feed</div>
+        </div>
+        <div class="webcam-card">
+          <div class="webcam-header"><span class="webcam-header-icon">&#127909;</span><span class="webcam-header-label">Tute</span></div>
+          <div class="webcam-feed">Webcam feed</div>
+        </div>
+        <div class="webcam-card">
+          <div class="webcam-header"><span class="webcam-header-icon">&#127909;</span><span class="webcam-header-label">Tute 2400</span></div>
+          <div class="webcam-feed">Webcam feed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ WEATHER PAGE ════ -->
+    <div class="page" id="page-weather">
+      <div class="page-scroll">
+        <div class="card-dark weather-hero">
+          <div class="weather-location">&#128205; Plateau de Bonascre 1400m</div>
+          <div class="flex-between" style="align-items:flex-start">
+            <div>
+              <div class="weather-next">NEXT HOUR</div>
+              <div class="weather-temp">-4&deg;</div>
+              <div class="weather-summary">Light Snow</div>
+              <div class="weather-freezing">&#10052; Freezing: 1200 m</div>
+            </div>
+            <div class="weather-icon-wrap">&#127784;&#65039;</div>
+          </div>
+          <div class="weather-pills">
+            <div class="weather-pill"><span class="weather-pill-icon">&#127777;</span> Feels -8&deg;</div>
+            <div class="weather-pill"><span class="weather-pill-icon">&#128167;</span> Precip 75%</div>
+            <div class="weather-pill"><span class="weather-pill-icon">&#128168;</span> Gust 32 mph NW</div>
+          </div>
+        </div>
+        <div class="section-title"><div class="section-bar"></div><div class="section-label">Daily</div></div>
+        <div class="forecast-row">
+          <div class="forecast-tile selected">
+            <div class="tile-label selected-label">Today</div>
+            <div class="tile-icon">&#127784;&#65039;</div>
+            <div class="tile-temp">-2&deg; / -8&deg;</div>
+            <div class="tile-sub">Light Snow</div>
+            <div class="tile-footer"><span class="tile-footer-left">75%</span><span class="tile-footer-right">25 mph</span></div>
+          </div>
+          <div class="forecast-tile">
+            <div class="tile-label">Tomorrow</div>
+            <div class="tile-icon">&#9925;</div>
+            <div class="tile-temp">1&deg; / -5&deg;</div>
+            <div class="tile-sub">Partly Cloudy</div>
+            <div class="tile-footer"><span class="tile-footer-left">20%</span><span class="tile-footer-right">15 mph</span></div>
+          </div>
+          <div class="forecast-tile">
+            <div class="tile-label">Wed</div>
+            <div class="tile-icon">&#9728;&#65039;</div>
+            <div class="tile-temp">3&deg; / -3&deg;</div>
+            <div class="tile-sub">Sunny</div>
+            <div class="tile-footer"><span class="tile-footer-left">5%</span><span class="tile-footer-right">10 mph</span></div>
+          </div>
+          <div class="forecast-tile">
+            <div class="tile-label">Thu</div>
+            <div class="tile-icon">&#127783;&#65039;</div>
+            <div class="tile-temp">0&deg; / -6&deg;</div>
+            <div class="tile-sub">Heavy Snow</div>
+            <div class="tile-footer"><span class="tile-footer-left">90%</span><span class="tile-footer-right">30 mph</span></div>
+          </div>
+        </div>
+        <div class="section-title"><div class="section-bar"></div><div class="section-label">Hourly</div></div>
+        <div class="forecast-row">
+          <div class="forecast-tile"><div class="tile-label">14:00</div><div class="tile-icon">&#127784;&#65039;</div><div class="tile-temp">-3&deg;</div><div class="tile-sub">Feels -7&deg;</div><div class="tile-footer"><span class="tile-footer-left">80%</span><span class="tile-footer-right">28 NW</span></div></div>
+          <div class="forecast-tile"><div class="tile-label">15:00</div><div class="tile-icon">&#127784;&#65039;</div><div class="tile-temp">-4&deg;</div><div class="tile-sub">Feels -9&deg;</div><div class="tile-footer"><span class="tile-footer-left">75%</span><span class="tile-footer-right">32 NW</span></div></div>
+          <div class="forecast-tile"><div class="tile-label">16:00</div><div class="tile-icon">&#9729;&#65039;</div><div class="tile-temp">-5&deg;</div><div class="tile-sub">Feels -10&deg;</div><div class="tile-footer"><span class="tile-footer-left">60%</span><span class="tile-footer-right">25 W</span></div></div>
+          <div class="forecast-tile"><div class="tile-label">17:00</div><div class="tile-icon">&#127769;</div><div class="tile-temp">-6&deg;</div><div class="tile-sub">Feels -11&deg;</div><div class="tile-footer"><span class="tile-footer-left">45%</span><span class="tile-footer-right">20 W</span></div></div>
+        </div>
+        <div style="text-align:center;margin-top:18px;color:var(--text-light);font-size:12px;">Provided by the Met Office</div>
+      </div>
+    </div>
+
+    <!-- ════ TICKETS PAGE ════ -->
+    <div class="page" id="page-tickets">
+      <div class="page-scroll">
+        <div class="ticket-section">
+          <div class="ticket-section-title">Status</div>
+          <div class="ticket-section-sub">Mountain report summary for alerts</div>
+          <div class="ticket-status-row">
+            <div class="ticket-status-icon text-ice">&#9975;</div>
+            <div class="ticket-status-text">Current open runs: 18/34</div>
+          </div>
+        </div>
+        <div class="ticket-section">
+          <div class="ticket-section-title">Alerts</div>
+          <div class="ticket-section-sub">Get notified when it's worth heading up</div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Ticket availability</div><div class="toggle-sub">Background notifications</div></div>
+            <button class="toggle" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Good conditions on free days</div><div class="toggle-sub">Open runs &ge; 10</div></div>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-info"><div class="toggle-title">Threshold</div><div class="toggle-sub">Open runs &ge; 10</div></div>
+            <div class="slider-track"><div class="slider-fill"></div><div class="slider-thumb"></div></div>
+          </div>
+        </div>
+        <div class="ticket-section">
+          <div class="ticket-section-title">My free days</div>
+          <div class="ticket-section-sub">We'll use these when sending alerts</div>
+          <div class="calendar">
+            <div class="cal-header">M</div><div class="cal-header">T</div><div class="cal-header">W</div><div class="cal-header">T</div><div class="cal-header">F</div><div class="cal-header">S</div><div class="cal-header">S</div>
+            <div class="cal-day other-month">24</div><div class="cal-day other-month">25</div><div class="cal-day other-month">26</div><div class="cal-day other-month">27</div><div class="cal-day other-month">28</div><div class="cal-day">1</div><div class="cal-day">2</div>
+            <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day selected">8</div><div class="cal-day selected">9</div>
+            <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day selected">15</div><div class="cal-day selected">16</div>
+            <div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day today">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div>
+            <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day selected">28</div><div class="cal-day selected">29</div><div class="cal-day">30</div>
+          </div>
+        </div>
+        <button class="btn-primary">&#x2197; Buy tickets</button>
+        <div style="height:16px"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-page="map"><span class="nav-icon">&#128506;</span><span class="nav-label">Map</span></button>
+    <button class="nav-item" data-page="cams"><span class="nav-icon">&#127909;</span><span class="nav-label">Cams</span></button>
+    <button class="nav-item" data-page="weather"><span class="nav-icon">&#9729;&#65039;</span><span class="nav-label">Weather</span></button>
+    <button class="nav-item" data-page="tickets"><span class="nav-icon">&#127915;</span><span class="nav-label">Tickets</span></button>
+  </div>
+</div>
+
+<script>
+const titles = {map:'Resort Map',cams:'Webcams',weather:'Weather',tickets:'Tickets'};
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const page = btn.dataset.page;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.getElementById('header-title').textContent = titles[page];
+  });
+});
+
+function switchMapTab(tab) {
+  document.querySelectorAll('.map-tab').forEach(t => t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('runs-tab').style.display = tab === 'runs' ? 'block' : 'none';
+  document.getElementById('lifts-tab').style.display = tab === 'lifts' ? 'block' : 'none';
+  if (tab === 'lifts') document.getElementById('lifts-tab').classList.add('active');
+  else document.getElementById('lifts-tab').classList.remove('active');
+}
+</script>
+</body>
+</html>

@@ -80,14 +80,17 @@ class _TicketsPageState extends State<TicketsPage> {
                   child: Row(
                     children: [
                       Container(
-                        width: 40,
-                        height: 40,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
-                          color: cs.primary.withValues(alpha: 0.12),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFF0A1628), Color(0xFF1A2D4D)],
+                          ),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.65)),
                         ),
-                        child: Icon(Icons.snowboarding, color: cs.primary),
+                        child: const Icon(Icons.snowboarding, color: Color(0xFF38BDF8)),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

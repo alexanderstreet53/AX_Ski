@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=430, initial-scale=1">
+<title>Ax 3 Domaines – Final Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F172A;--bg2:#1E293B;--slate:#1A2D4D;
+  --glass:rgba(30,41,59,0.6);--glass-b:rgba(255,255,255,0.06);--glass-br:rgba(255,255,255,0.08);
+  --text:#F8FAFC;--text-2:#94A3B8;--text-3:#475569;
+  --electric:#3B82F6;--ice:#38BDF8;--violet:#8B5CF6;--mint:#34D399;
+  --green:#22C55E;--blue:#3B82F6;--red:#EF4444;--orange:#FF7A00;--amber:#F59E0B;
+  --phone-w:390px;--phone-h:844px;
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#080C18;display:flex;justify-content:center;align-items:center;min-height:100vh;color:var(--text);-webkit-font-smoothing:antialiased;}
+
+/* ── PHONE ── */
+.phone{width:var(--phone-w);height:var(--phone-h);border-radius:44px;overflow:hidden;background:var(--bg);position:relative;
+  box-shadow:0 0 0 3px #1a1a2e,0 0 0 5px #334,0 40px 80px rgba(0,0,0,0.6);display:flex;flex-direction:column;}
+
+/* ── HEADER ── */
+.header{
+  padding:50px 16px 12px;position:relative;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(139,92,246,0.06),transparent);
+}
+.header::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:1px;background:var(--glass-br);}
+.header-row{display:flex;align-items:center;gap:10px;}
+.h-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--ice));display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 16px rgba(139,92,246,0.3);}
+.h-title{flex:1;font-weight:800;font-size:20px;letter-spacing:-0.5px;}
+.h-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--glass-br);background:var(--glass-b);color:var(--text-2);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;}
+
+/* ── PAGES ── */
+.page-area{flex:1;overflow:hidden;position:relative;}
+.page{display:none;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;}
+.page.active{display:block;}
+#p-map{overflow:hidden;}
+#p-map.active{display:flex;flex-direction:column;}
+
+/* ── BOTTOM NAV ── */
+.bnav{padding:6px 12px calc(6px + env(safe-area-inset-bottom,0));display:flex;gap:4px;flex-shrink:0;background:rgba(15,23,42,0.92);backdrop-filter:blur(20px);border-top:1px solid var(--glass-br);}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;cursor:pointer;border:none;background:transparent;color:var(--text-3);font-family:inherit;transition:all 0.2s;}
+.bn.active{background:rgba(139,92,246,0.12);color:var(--violet);box-shadow:0 0 16px rgba(139,92,246,0.1);}
+.bn-icon{font-size:20px;line-height:1;}.bn-label{font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* ── Shared ── */
+.badge{padding:3px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:0.2px;}
+.b-open{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.b-closed{background:rgba(100,116,139,0.08);color:#64748B;border:1px solid rgba(100,116,139,0.12);}
+.b-exp{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.15);}
+.pm{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;font-weight:900;color:#fff;}
+.pm-g{background:var(--green);border-radius:50%;box-shadow:0 0 6px rgba(34,197,94,0.3);}
+.pm-b{background:var(--blue);border-radius:3px;box-shadow:0 0 6px rgba(59,130,246,0.3);}
+.pm-r{background:var(--red);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 6px rgba(239,68,68,0.3);}.pm-r span{transform:rotate(-45deg);display:block;}
+.pm-k{background:#334155;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 6px rgba(100,116,139,0.2);}.pm-k span{transform:rotate(-45deg);display:block;}
+.pm-sm{width:16px;height:16px;font-size:7px;box-shadow:none!important;}
+.glass{background:var(--glass);border:1px solid var(--glass-br);border-radius:16px;backdrop-filter:blur(12px);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAGE 1: MAP – Hero overview + Full-map with bottom sheet
+   ═══════════════════════════════════════════════════════════════════ */
+/* View toggle */
+.map-view-toggle{display:flex;gap:6px;padding:10px 16px 6px;flex-shrink:0;}
+.mvt{flex:1;padding:8px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;text-align:center;cursor:pointer;border:1px solid var(--glass-br);background:var(--glass-b);color:var(--text-3);transition:all 0.15s;}
+.mvt.active{background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.2);color:var(--violet);}
+
+/* ── Hero view ── */
+.hero-view,.map-view{display:none;flex-direction:column;min-height:0;flex:1;overflow:hidden;}
+.hero-view.active,.map-view.active{display:flex;}
+.hero-view{overflow-y:auto;}
+.hero-view.active{overflow-y:auto;}
+
+.hero-section{text-align:center;padding:20px 20px 24px;
+  background:linear-gradient(180deg,rgba(139,92,246,0.06),transparent);}
+.hero-resort{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.hero-big{font-size:64px;font-weight:900;line-height:1;letter-spacing:-3px;}
+.hero-big span{font-size:22px;color:var(--text-3);}
+.hero-sub{font-size:14px;font-weight:600;color:var(--text-2);margin-top:4px;}
+.hero-pills{display:flex;gap:6px;justify-content:center;margin-top:14px;}
+.hero-pill{padding:5px 12px;border-radius:99px;background:var(--glass-b);border:1px solid var(--glass-br);font-size:11px;font-weight:700;color:var(--text-2);}
+
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px;}
+.hg-card{padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-br);backdrop-filter:blur(8px);}
+.hg-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.hg-label{font-size:13px;font-weight:800;}
+.hg-count{margin-left:auto;font-size:12px;font-weight:800;color:var(--violet);}
+.hg-bar{height:4px;border-radius:2px;background:rgba(255,255,255,0.06);overflow:hidden;margin-bottom:6px;}
+.hg-fill{height:100%;border-radius:2px;}
+.hg-names{font-size:11px;color:var(--text-2);line-height:1.5;}
+
+.hero-lifts{grid-column:span 2;}
+.map-peek{margin:0 16px 12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(6,182,212,0.04));border:1px solid rgba(139,92,246,0.1);text-align:center;font-size:13px;font-weight:700;color:var(--violet);cursor:pointer;}
+
+/* ── Full-map view ── */
+.map-view{position:relative;flex:1;min-height:0;}
+.map-full{flex:1;background:linear-gradient(170deg,#2a3a2a,#1e2e1e 50%,#182618);position:relative;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:14px;overflow:hidden;}
+.map-full::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 25%,rgba(255,255,255,0.1),transparent);}
+.float-stats{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:6px;z-index:2;}
+.fs{flex:1;padding:8px;border-radius:12px;text-align:center;background:rgba(10,22,40,0.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.08);}
+.fs-val{font-size:18px;font-weight:900;line-height:1;}.fs-val span{font-size:11px;color:rgba(255,255,255,0.3);}
+.fs-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;}
+
+.float-panel{position:absolute;bottom:0;left:0;right:0;background:rgba(15,23,42,0.9);backdrop-filter:blur(20px);border-radius:22px 22px 0 0;padding:12px 14px 10px;z-index:2;border-top:1px solid var(--glass-br);max-height:50%;overflow-y:auto;}
+.drag-handle{width:32px;height:4px;border-radius:2px;background:rgba(255,255,255,0.15);margin:0 auto 10px;}
+.panel-tabs{display:flex;gap:4px;margin-bottom:10px;}
+.pt{flex:1;padding:7px;border-radius:8px;background:var(--glass-b);border:1px solid var(--glass-br);font-size:11px;font-weight:800;text-align:center;color:var(--text-3);cursor:pointer;}
+.pt.active{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.2);color:var(--violet);}
+.run-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.run-item:last-child{border:none;}
+.ri-name{flex:1;font-size:12px;font-weight:700;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAGE 2: WEBCAMS – Grid + Fullscreen detail
+   ═══════════════════════════════════════════════════════════════════ */
+.cam-grid-view,.cam-full-view{display:none;}
+.cam-grid-view.active{display:block;}
+.cam-full-view.active{display:flex;flex-direction:column;position:absolute;inset:0;z-index:10;background:#000;}
+
+.cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;align-content:start;}
+.cam-card{border-radius:14px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-br);cursor:pointer;transition:all 0.15s;}
+.cam-card:hover{border-color:rgba(139,92,246,0.3);box-shadow:0 0 12px rgba(139,92,246,0.08);}
+.cam-feed{aspect-ratio:4/3;background:linear-gradient(135deg,#1a1a2e,#2a2a4a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:11px;}
+.cam-info{padding:8px 10px;}
+.cam-name{font-size:12px;font-weight:800;}
+.cam-elev{font-size:10px;color:var(--text-3);font-weight:600;}
+.cam-live{display:flex;align-items:center;gap:4px;margin-top:3px;}
+.cam-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.cam-live-t{font-size:9px;color:var(--green);font-weight:700;text-transform:uppercase;}
+.cam-featured{grid-column:span 2;}
+.cam-featured .cam-feed{aspect-ratio:16/9;}
+
+/* fullscreen cam */
+.cf-top{position:absolute;top:0;left:0;right:0;padding:50px 16px 12px;z-index:2;display:flex;align-items:center;gap:10px;background:linear-gradient(rgba(0,0,0,0.6),transparent);}
+.cf-title{font-size:18px;font-weight:800;flex:1;}
+.cf-back{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.12);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.cf-slide{flex:1;background:linear-gradient(135deg,#1a1a2e,#2a2a4a);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:16px;}
+.cf-overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,0.85) 50%);z-index:2;}
+.cf-live{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.cf-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;}
+.cf-live-t{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;}
+.cf-name{font-size:22px;font-weight:900;margin-bottom:2px;}
+.cf-elev{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:12px;}
+.cf-dots{display:flex;gap:5px;justify-content:center;}
+.cf-d{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);}
+.cf-d.active{background:#fff;width:24px;border-radius:4px;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAGE 3: WEATHER – Widget Dashboard
+   ═══════════════════════════════════════════════════════════════════ */
+.wx-scroll{padding:12px;}
+.widget{border-radius:18px;padding:16px;margin-bottom:10px;background:var(--glass);border:1px solid var(--glass-br);backdrop-filter:blur(8px);}
+.w-label{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.w-dot{width:5px;height:5px;border-radius:50%;}
+.w-temp-row{display:flex;align-items:flex-end;gap:12px;}
+.w-big-temp{font-size:54px;font-weight:900;line-height:1;letter-spacing:-3px;}
+.w-temp-info{padding-bottom:6px;flex:1;}
+.w-summary{font-size:15px;font-weight:700;color:rgba(255,255,255,0.8);}
+.w-feels{font-size:12px;color:var(--text-3);margin-top:2px;}
+.w-icon{font-size:40px;padding-bottom:6px;}
+.hourly-strip{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}.hourly-strip::-webkit-scrollbar{display:none;}
+.hs{text-align:center;min-width:50px;padding:8px 4px;flex-shrink:0;border-radius:10px;}
+.hs.now{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.12);}
+.hs-time{font-size:10px;font-weight:600;color:var(--text-3);margin-bottom:4px;}
+.hs-icon{font-size:16px;margin-bottom:2px;}
+.hs-temp{font-size:12px;font-weight:800;}
+.hs-bar{width:3px;height:20px;border-radius:2px;background:rgba(56,189,248,0.15);margin:4px auto 0;position:relative;overflow:hidden;}
+.hs-fill{position:absolute;bottom:0;width:100%;border-radius:2px;background:var(--ice);}
+.wind-display{display:flex;align-items:center;gap:16px;}
+.wind-compass{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,0.02);border:2px solid rgba(255,255,255,0.05);position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.compass-n{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:rgba(255,255,255,0.25);}
+.compass-arrow{width:3px;height:26px;border-radius:2px;background:linear-gradient(180deg,var(--red),transparent);transform:rotate(-30deg);transform-origin:bottom center;}
+.wind-stats{flex:1;}
+.ws-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03);}.ws-row:last-child{border:none;}
+.ws-label{font-size:12px;color:var(--text-3);font-weight:600;}
+.ws-val{font-size:13px;font-weight:800;}
+.snow-bars{display:flex;align-items:flex-end;gap:6px;height:55px;margin-bottom:6px;}
+.sb{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--ice),rgba(56,189,248,0.25));min-height:3px;}
+.snow-labels{display:flex;gap:6px;}.sl{flex:1;text-align:center;font-size:9px;color:var(--text-3);font-weight:600;}
+.snow-total{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.04);}
+.st-item{text-align:center;}.st-val{font-size:18px;font-weight:900;}.st-label{font-size:9px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAGE 4: MY PASS
+   ═══════════════════════════════════════════════════════════════════ */
+.pass-scroll{padding:12px 16px 16px;}
+.pass-card{border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1E40AF,var(--electric),#60A5FA);padding:24px;margin-bottom:14px;box-shadow:0 8px 32px rgba(59,130,246,0.25);}
+.pass-card::before{content:'';position:absolute;top:-30%;right:-20%;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.pass-card::after{content:'';position:absolute;bottom:-20%;left:-10%;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.pc-resort{font-size:11px;font-weight:700;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;position:relative;z-index:1;}
+.pc-type{font-size:24px;font-weight:900;margin-bottom:4px;position:relative;z-index:1;}
+.pc-dates{font-size:12px;color:rgba(255,255,255,0.65);font-weight:600;margin-bottom:18px;position:relative;z-index:1;}
+.pc-barcode{background:rgba(255,255,255,0.95);border-radius:14px;padding:14px;text-align:center;position:relative;z-index:1;}
+.barcode-lines{display:flex;justify-content:center;gap:2px;margin-bottom:6px;}
+.bl{width:3px;height:44px;background:#1E293B;border-radius:1px;}.bl:nth-child(odd){width:2px;}.bl:nth-child(3n){width:4px;}.bl:nth-child(4n+1){height:36px;}
+.pc-id{font-size:11px;font-weight:700;color:#1E293B;letter-spacing:2px;}
+.pc-holder{display:flex;align-items:center;gap:10px;margin-top:14px;position:relative;z-index:1;}
+.pc-avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:15px;}
+.pc-name{font-size:13px;font-weight:800;}.pc-email{font-size:11px;color:rgba(255,255,255,0.45);}
+
+.days-left{text-align:center;padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-br);margin-bottom:12px;}
+.dl-num{font-size:40px;font-weight:900;color:var(--ice);line-height:1;}.dl-label{font-size:12px;color:var(--text-2);font-weight:600;margin-top:4px;}
+
+.history-label{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;}
+.hist-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--glass-b);border:1px solid var(--glass-br);margin-bottom:5px;}
+.hi-date{font-size:12px;font-weight:700;min-width:48px;}.hi-info{flex:1;font-size:12px;color:var(--text-2);}.hi-runs{font-size:12px;font-weight:800;color:var(--ice);}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="header">
+    <div class="header-row">
+      <div class="h-logo">&#9978;</div>
+      <div class="h-title" id="h-title">Resort Map</div>
+      <div class="header-actions" id="h-actions"></div>
+    </div>
+  </div>
+
+  <div class="page-area">
+
+    <!-- ═══════════ PAGE 1: MAP ═══════════ -->
+    <div class="page active" id="p-map">
+      <div class="map-view-toggle">
+        <div class="mvt active" onclick="switchMapView('hero')">&#9776; Overview</div>
+        <div class="mvt" onclick="switchMapView('map')">&#128506; Piste Map</div>
+      </div>
+
+      <!-- Hero view -->
+      <div class="hero-view active" id="hero-view">
+        <div class="hero-section">
+          <div class="hero-resort">Ax 3 Domaines</div>
+          <div class="hero-big">18<span>/34</span></div>
+          <div class="hero-sub">runs open right now</div>
+          <div class="hero-pills">
+            <div class="hero-pill">&#128737; 8/12 lifts</div>
+            <div class="hero-pill">&#10052; 45cm base</div>
+            <div class="hero-pill">&#127777; -4&deg;C</div>
+          </div>
+        </div>
+        <div class="map-peek" onclick="switchMapView('map')">&#128506; View Piste Map</div>
+        <div class="hero-grid">
+          <div class="hg-card">
+            <div class="hg-head"><div class="pm pm-sm pm-g"></div><div class="hg-label">Green</div><div class="hg-count">5/8</div></div>
+            <div class="hg-bar"><div class="hg-fill" style="width:62%;background:var(--green)"></div></div>
+            <div class="hg-names">Bonascre, Petite Ourse, Prat Mataou...</div>
+          </div>
+          <div class="hg-card">
+            <div class="hg-head"><div class="pm pm-sm pm-b"></div><div class="hg-label">Blue</div><div class="hg-count">7/12</div></div>
+            <div class="hg-bar"><div class="hg-fill" style="width:58%;background:var(--blue)"></div></div>
+            <div class="hg-names">Saquet, Campels, Manseille...</div>
+          </div>
+          <div class="hg-card">
+            <div class="hg-head"><div class="pm pm-sm pm-r"><span></span></div><div class="hg-label">Red</div><div class="hg-count">4/10</div></div>
+            <div class="hg-bar"><div class="hg-fill" style="width:40%;background:var(--red)"></div></div>
+            <div class="hg-names">Face Nord, Couillade, Grand Axe...</div>
+          </div>
+          <div class="hg-card">
+            <div class="hg-head"><div class="pm pm-sm pm-k"><span></span></div><div class="hg-label">Black</div><div class="hg-count">2/4</div></div>
+            <div class="hg-bar"><div class="hg-fill" style="width:50%;background:#475569"></div></div>
+            <div class="hg-names">Gypaete, Saquet Noir</div>
+          </div>
+          <div class="hg-card hero-lifts">
+            <div class="hg-head"><div style="width:16px;height:16px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:8px;">&#128737;</div><div class="hg-label">Lifts</div><div class="hg-count">8/12</div></div>
+            <div class="hg-bar"><div class="hg-fill" style="width:67%;background:var(--orange)"></div></div>
+            <div class="hg-names">TC Bonascre, TS Saquet, TS Campels, TK Llebres, TS Tute, Tapis Bulle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-map view -->
+      <div class="map-view" id="map-view">
+        <div class="map-full">
+          <div class="float-stats">
+            <div class="fs"><div class="fs-val" style="color:var(--mint)">18<span>/34</span></div><div class="fs-lbl" style="color:var(--mint)">Runs</div></div>
+            <div class="fs"><div class="fs-val" style="color:var(--ice)">8<span>/12</span></div><div class="fs-lbl" style="color:var(--ice)">Lifts</div></div>
+            <div class="fs"><div class="fs-val">45<span>cm</span></div><div class="fs-lbl" style="color:var(--text-3)">Base</div></div>
+          </div>
+          <span style="position:relative;z-index:1">&#9968; Piste Map</span>
+        </div>
+        <div class="float-panel">
+          <div class="drag-handle"></div>
+          <div class="panel-tabs">
+            <div class="pt active">&#9975; Runs</div>
+            <div class="pt">&#128737; Lifts</div>
+          </div>
+          <div class="run-item"><div class="pm pm-sm pm-g"></div><div class="ri-name">Bonascre</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-g"></div><div class="ri-name">Petite Ourse</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-b"></div><div class="ri-name">Saquet</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-b"></div><div class="ri-name">Campels</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-r"><span></span></div><div class="ri-name">Face Nord</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-r"><span></span></div><div class="ri-name">Llebres</div><div class="badge b-closed">Closed</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-k"><span></span></div><div class="ri-name">Gypaete</div><div class="badge b-open">Open</div></div>
+          <div class="run-item"><div class="pm pm-sm pm-k"><span></span></div><div class="ri-name">Saquet Noir</div><div class="badge b-closed">Closed</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAGE 2: WEBCAMS ═══════════ -->
+    <div class="page" id="p-cams">
+      <div class="cam-grid-view active" id="cam-grid">
+        <div class="cam-grid">
+          <div class="cam-card" onclick="openCam('Bonascre','1400m',0)"><div class="cam-feed">Feed</div><div class="cam-info"><div class="cam-name">Bonascre</div><div class="cam-elev">1400m</div><div class="cam-live"><div class="cam-dot"></div><div class="cam-live-t">Live</div></div></div></div>
+          <div class="cam-card" onclick="openCam('Prat','1600m',1)"><div class="cam-feed">Feed</div><div class="cam-info"><div class="cam-name">Prat</div><div class="cam-elev">1600m</div><div class="cam-live"><div class="cam-dot"></div><div class="cam-live-t">Live</div></div></div></div>
+          <div class="cam-card" onclick="openCam('Saquet 2000','2000m',2)"><div class="cam-feed">Feed</div><div class="cam-info"><div class="cam-name">Saquet 2000</div><div class="cam-elev">2000m</div><div class="cam-live"><div class="cam-dot"></div><div class="cam-live-t">Live</div></div></div></div>
+          <div class="cam-card" onclick="openCam('Tute','1800m',3)"><div class="cam-feed">Feed</div><div class="cam-info"><div class="cam-name">Tute</div><div class="cam-elev">1800m</div><div class="cam-live"><div class="cam-dot"></div><div class="cam-live-t">Live</div></div></div></div>
+          <div class="cam-card cam-featured" onclick="openCam('Tute 2400','2400m',4)"><div class="cam-feed">Feed</div><div class="cam-info"><div class="cam-name">Tute 2400 – Summit</div><div class="cam-elev">2400m</div><div class="cam-live"><div class="cam-dot"></div><div class="cam-live-t">Live</div></div></div></div>
+        </div>
+      </div>
+      <div class="cam-full-view" id="cam-full">
+        <div class="cf-top">
+          <button class="cf-back" onclick="closeCam()">&#x2190;</button>
+          <div class="cf-title">Webcams</div>
+        </div>
+        <div class="cf-slide" id="cf-slide">Full-screen feed</div>
+        <div class="cf-overlay">
+          <div class="cf-live"><div class="cf-dot"></div><div class="cf-live-t">Live</div></div>
+          <div class="cf-name" id="cf-name">Bonascre</div>
+          <div class="cf-elev" id="cf-elev">1400m</div>
+          <div class="cf-dots" id="cf-dots">
+            <div class="cf-d active"></div><div class="cf-d"></div><div class="cf-d"></div><div class="cf-d"></div><div class="cf-d"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAGE 3: WEATHER ═══════════ -->
+    <div class="page" id="p-weather">
+      <div class="wx-scroll">
+        <div class="widget">
+          <div class="w-label"><div class="w-dot" style="background:var(--ice)"></div>Temperature &bull; Bonascre 1400m</div>
+          <div class="w-temp-row">
+            <div class="w-big-temp">-4&deg;</div>
+            <div class="w-temp-info"><div class="w-summary">Light Snow</div><div class="w-feels">Feels like -8&deg; &bull; &#10052; Freeze 1200m</div></div>
+            <div class="w-icon">&#127784;&#65039;</div>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="w-label"><div class="w-dot" style="background:var(--violet)"></div>Hourly</div>
+          <div class="hourly-strip">
+            <div class="hs now"><div class="hs-time">Now</div><div class="hs-icon">&#127784;</div><div class="hs-temp">-4&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:80%"></div></div></div>
+            <div class="hs"><div class="hs-time">15</div><div class="hs-icon">&#127784;</div><div class="hs-temp">-5&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:75%"></div></div></div>
+            <div class="hs"><div class="hs-time">16</div><div class="hs-icon">&#9729;</div><div class="hs-temp">-5&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:60%"></div></div></div>
+            <div class="hs"><div class="hs-time">17</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-6&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:45%"></div></div></div>
+            <div class="hs"><div class="hs-time">18</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-7&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:30%"></div></div></div>
+            <div class="hs"><div class="hs-time">19</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-9&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:15%"></div></div></div>
+            <div class="hs"><div class="hs-time">20</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-10&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:10%"></div></div></div>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="w-label"><div class="w-dot" style="background:var(--red)"></div>Wind</div>
+          <div class="wind-display">
+            <div class="wind-compass"><div class="compass-n">N</div><div class="compass-arrow"></div></div>
+            <div class="wind-stats">
+              <div class="ws-row"><div class="ws-label">Speed</div><div class="ws-val">25 mph</div></div>
+              <div class="ws-row"><div class="ws-label">Gusts</div><div class="ws-val">32 mph</div></div>
+              <div class="ws-row"><div class="ws-label">Direction</div><div class="ws-val">NW 315&deg;</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="w-label"><div class="w-dot" style="background:var(--ice)"></div>Snowfall – Next 7 Days</div>
+          <div class="snow-bars">
+            <div class="sb" style="height:85%"></div><div class="sb" style="height:30%"></div><div class="sb" style="height:10%"></div>
+            <div class="sb" style="height:70%"></div><div class="sb" style="height:45%"></div><div class="sb" style="height:20%"></div><div class="sb" style="height:5%"></div>
+          </div>
+          <div class="snow-labels"><div class="sl">Thu</div><div class="sl">Fri</div><div class="sl">Sat</div><div class="sl">Sun</div><div class="sl">Mon</div><div class="sl">Tue</div><div class="sl">Wed</div></div>
+          <div class="snow-total">
+            <div class="st-item"><div class="st-val">45cm</div><div class="st-label">Base</div></div>
+            <div class="st-item"><div class="st-val">28cm</div><div class="st-label">Fresh (7d)</div></div>
+            <div class="st-item"><div class="st-val">1200m</div><div class="st-label">Freeze</div></div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:4px;font-size:11px;color:var(--text-3);">Provided by the Met Office</div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAGE 4: MY PASS ═══════════ -->
+    <div class="page" id="p-pass">
+      <div class="pass-scroll">
+        <div class="pass-card">
+          <div class="pc-resort">Ax 3 Domaines</div>
+          <div class="pc-type">Season Pass</div>
+          <div class="pc-dates">Valid: Dec 14, 2025 – Apr 13, 2026</div>
+          <div class="pc-barcode">
+            <div class="barcode-lines"><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div></div>
+            <div class="pc-id">AX3D-2026-004182</div>
+          </div>
+          <div class="pc-holder">
+            <div class="pc-avatar">&#129399;</div>
+            <div><div class="pc-name">Alex Street</div><div class="pc-email">alex@example.com</div></div>
+          </div>
+        </div>
+        <div class="days-left"><div class="dl-num">24</div><div class="dl-label">days remaining this season</div></div>
+        <div class="history-label">Recent visits</div>
+        <div class="hist-item"><div class="hi-date">Mar 18</div><div class="hi-info">5h 12m on mountain</div><div class="hi-runs">14 runs</div></div>
+        <div class="hist-item"><div class="hi-date">Mar 15</div><div class="hi-info">6h 30m on mountain</div><div class="hi-runs">18 runs</div></div>
+        <div class="hist-item"><div class="hi-date">Mar 12</div><div class="hi-info">4h 45m on mountain</div><div class="hi-runs">11 runs</div></div>
+        <div class="hist-item"><div class="hi-date">Mar 8</div><div class="hi-info">7h 02m on mountain</div><div class="hi-runs">22 runs</div></div>
+        <div class="hist-item"><div class="hi-date">Mar 5</div><div class="hi-info">3h 55m on mountain</div><div class="hi-runs">9 runs</div></div>
+      </div>
+    </div>
+
+  </div><!-- /page-area -->
+
+  <div class="bnav">
+    <button class="bn active" data-page="map"><span class="bn-icon">&#128506;</span><span class="bn-label">Map</span></button>
+    <button class="bn" data-page="cams"><span class="bn-icon">&#127909;</span><span class="bn-label">Cams</span></button>
+    <button class="bn" data-page="weather"><span class="bn-icon">&#9729;&#65039;</span><span class="bn-label">Weather</span></button>
+    <button class="bn" data-page="pass"><span class="bn-icon">&#127915;</span><span class="bn-label">My Pass</span></button>
+  </div>
+</div>
+
+<script>
+const titles = {map:'Resort Map',cams:'Webcams',weather:'Weather',pass:'My Pass'};
+document.querySelectorAll('.bn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.bn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = b.dataset.page;
+    document.querySelectorAll('.page').forEach(pg => pg.classList.remove('active'));
+    document.getElementById('p-' + p).classList.add('active');
+    document.getElementById('h-title').textContent = titles[p];
+    // close fullscreen cam when switching away
+    if (p !== 'cams') closeCam();
+  });
+});
+
+function switchMapView(view) {
+  document.querySelectorAll('.mvt').forEach((t, i) => {
+    t.classList.toggle('active', (view === 'hero' && i === 0) || (view === 'map' && i === 1));
+  });
+  document.getElementById('hero-view').classList.toggle('active', view === 'hero');
+  document.getElementById('map-view').classList.toggle('active', view === 'map');
+}
+
+const camNames = ['Bonascre','Prat','Saquet 2000','Tute','Tute 2400'];
+const camElevs = ['1400m','1600m','2000m','1800m','2400m'];
+let currentCam = 0;
+
+function openCam(name, elev, idx) {
+  currentCam = idx;
+  updateCamUI();
+  document.getElementById('cam-grid').classList.remove('active');
+  document.getElementById('cam-full').classList.add('active');
+}
+function closeCam() {
+  document.getElementById('cam-full').classList.remove('active');
+  document.getElementById('cam-grid').classList.add('active');
+}
+function updateCamUI() {
+  document.getElementById('cf-name').textContent = camNames[currentCam];
+  document.getElementById('cf-elev').textContent = camElevs[currentCam];
+  document.querySelectorAll('.cf-d').forEach((d,i) => {
+    d.classList.toggle('active', i === currentCam);
+  });
+}
+
+// Swipe on fullscreen cam
+let touchStartX = 0;
+const cfSlide = document.getElementById('cf-slide');
+cfSlide.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+cfSlide.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0 && currentCam < camNames.length - 1) currentCam++;
+    else if (dx > 0 && currentCam > 0) currentCam--;
+    updateCamUI();
+  }
+});
+// Mouse drag fallback
+let mouseDown = false, mouseStartX = 0;
+cfSlide.addEventListener('mousedown', e => { mouseDown = true; mouseStartX = e.clientX; });
+cfSlide.addEventListener('mouseup', e => {
+  if (!mouseDown) return; mouseDown = false;
+  const dx = e.clientX - mouseStartX;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0 && currentCam < camNames.length - 1) currentCam++;
+    else if (dx > 0 && currentCam > 0) currentCam--;
+    updateCamUI();
+  }
+});
+</script>
+</body>
+</html>

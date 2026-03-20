@@ -15,11 +15,11 @@ class GlencoeApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MountainReportController()..init()),
       ],
       child: MaterialApp(
-        title: 'Glencoe Ski',
+        title: 'Ax Ski',
         debugShowCheckedModeBanner: false,
-        theme: CairngormTheme.light(),
+        theme: CairngormTheme.dark(),
         darkTheme: CairngormTheme.dark(),
-        themeMode: ThemeMode.system,
+        themeMode: ThemeMode.dark,
         home: const HomeShell(),
       ),
     );

@@ -9,7 +9,7 @@ import '../../utils/open_external_url.dart';
 class BuyTicketsPage extends StatelessWidget {
   const BuyTicketsPage({super.key});
 
-  static const _ticketsUrl = 'https://glencoe.axess.shop/en/Products/Tickets/';
+  static const _ticketsUrl = 'https://www.ax.ski/fr/acheter-mon-forfait';
 
   Widget _linkFallback(BuildContext context) {
     Future<void> open() async {

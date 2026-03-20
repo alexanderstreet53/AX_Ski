@@ -32,6 +32,8 @@ class SvgOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    const liftOrange = Color(0xFFFF7A00);
+
     final runPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
@@ -85,7 +87,7 @@ class SvgOverlayPainter extends CustomPainter {
         final transformed = shape.path.transform(matrix.storage);
         final isLift = _looksLikeLiftName(shape.name);
         if (isLift) {
-          liftPaint.color = Colors.grey;
+          liftPaint.color = liftOrange.withValues(alpha: 0.55);
           _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
         } else {
           runPaint.color = Colors.grey;
@@ -110,19 +112,11 @@ class SvgOverlayPainter extends CustomPainter {
 
         if (isLift) {
           if (isOpen) {
-            liftPaint.color = const Color(0xFFFF7A00).withValues(alpha: 0.90);
+            liftPaint.color = liftOrange.withValues(alpha: 0.90);
             canvas.drawPath(transformed, liftPaint);
           } else {
-            // If the user is highlighting a *closed* lift, show it in lift colour
-            // but dotted, per request. Otherwise keep the normal closed styling.
-            if (hasHighlight) {
-              final a = _likePaint(liftPaint, const Color(0xFFFF7A00));
-              final b = _likePaint(liftPaint, Colors.grey);
-              _drawAlternatingDashedPath(canvas, transformed, a, b, dash: 2, gap: 16);
-            } else {
-              liftPaint.color = Colors.grey;
-              _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
-            }
+            liftPaint.color = liftOrange.withValues(alpha: hasHighlight ? 0.95 : 0.65);
+            _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
           }
         } else {
           if (isOpen) {
@@ -187,22 +181,16 @@ class SvgOverlayPainter extends CustomPainter {
 
       if (lift != null) {
         if (lift.status == LiftOperatingStatus.open) {
-          liftPaint.color = const Color(0xFFFF7A00).withValues(alpha: 0.90);
+          liftPaint.color = liftOrange.withValues(alpha: 0.90);
           canvas.drawPath(transformed, liftPaint);
         } else if (lift.status == LiftOperatingStatus.expected) {
           // Expected lift: dotted orange.
-          liftPaint.color = const Color(0xFFFF7A00);
+          liftPaint.color = liftOrange;
           _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
         } else {
-          // Closed lift highlight: show lift colour but dotted.
-          if (hasHighlight) {
-            final a = _likePaint(liftPaint, const Color(0xFFFF7A00));
-            final b = _likePaint(liftPaint, Colors.grey);
-            _drawAlternatingDashedPath(canvas, transformed, a, b, dash: 2, gap: 16);
-          } else {
-            liftPaint.color = Colors.grey;
-            _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
-          }
+          // Closed lift: still orange, but dashed and slightly muted.
+          liftPaint.color = liftOrange.withValues(alpha: hasHighlight ? 0.95 : 0.65);
+          _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
         }
         continue;
       }
@@ -212,7 +200,7 @@ class SvgOverlayPainter extends CustomPainter {
       final isLikelyLift = _looksLikeLiftName(shape.name);
 
       if (isLikelyLift) {
-        liftPaint.color = Colors.grey;
+        liftPaint.color = liftOrange.withValues(alpha: 0.65);
         _drawDashedPath(canvas, transformed, liftPaint, dash: 2, gap: 10);
       } else {
         runPaint.color = Colors.grey;
@@ -224,10 +212,24 @@ class SvgOverlayPainter extends CustomPainter {
 
   bool _looksLikeLiftName(String name) {
     final n = name.toLowerCase();
+    final hasTcToken = RegExp(r'(^|[^a-z0-9])tc([^a-z0-9]|$)').hasMatch(n);
     if (n.contains('run')) return false;
-    return n.contains('poma') ||
+    return n.contains('télésiège') ||
+        n.contains('telesiege') ||
+        n.contains('télécorde') ||
+        n.contains('telecorde') ||
+        hasTcToken ||
+        n.contains('poma') ||
         n.contains('t-bar') ||
         n.contains('t bar') ||
+        n.contains('téléski') ||
+        n.contains('teleski') ||
+        n.contains('tele ski') ||
+        n.contains('télécabine') ||
+        n.contains('telecabine') ||
+        n.contains('téléphérique') ||
+        n.contains('telepherique') ||
+        n.contains('funiculaire') ||
         n.contains('funicular') ||
         n.contains('tow') ||
         n.contains('chair');

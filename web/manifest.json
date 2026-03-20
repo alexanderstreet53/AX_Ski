@@ -1,11 +1,11 @@
 {
-    "name": "cairngorm_ski",
-    "short_name": "cairngorm_ski",
+    "name": "Ax Ski",
+    "short_name": "Ax Ski",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Ax 3 Domaines ski app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

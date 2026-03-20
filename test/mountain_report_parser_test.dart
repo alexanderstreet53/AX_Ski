@@ -15,15 +15,18 @@ void main() {
     expect(report.runs, isNotEmpty);
     expect(report.lifts, isNotEmpty);
 
-    // Spot-check known Glencoe entries and the 0/1/2 image mapping:
-    final accessChair = report.lifts.where((l) => l.name == 'Access Chairlift').single;
-    expect(accessChair.status, LiftOperatingStatus.expected);
+    // Spot-check known Ax entries and image mapping:
+    final telecabine = report.lifts.where((l) => l.name == 'Telecabine Ax-Bonascre').single;
+    expect(telecabine.status, LiftOperatingStatus.open);
 
-    final sledging = report.runs.where((r) => r.name == 'Sledging Area').single;
-    expect(sledging.status, RunOpenStatus.expected);
+    final telesiege = report.lifts.where((l) => l.name == 'Telesiege du Lievre Blanc').single;
+    expect(telesiege.status, LiftOperatingStatus.expected);
 
-    final canyon = report.runs.where((r) => r.name == 'Canyon').single;
-    expect(canyon.difficulty, RunDifficulty.expert);
+    final bonascre = report.runs.where((r) => r.name == 'Bonascre').single;
+    expect(bonascre.status, RunOpenStatus.open);
+
+    final tute = report.runs.where((r) => r.name == 'Tute').single;
+    expect(tute.status, RunOpenStatus.expected);
   });
 }
 

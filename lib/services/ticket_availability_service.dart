@@ -2,7 +2,7 @@ import 'package:http/http.dart' as http;
 
 class TicketAvailabilityService {
   static const ticketsUrl =
-      'https://glencoe.axess.shop/en/Products/Tickets/';
+      'https://www.ax.ski/fr/acheter-mon-forfait';
 
   Future<bool?> checkTicketsAvailable() async {
     // Best-effort: return `null` when we can't confidently determine availability.
@@ -10,7 +10,7 @@ class TicketAvailabilityService {
       final resp = await http.get(
         Uri.parse(ticketsUrl),
         headers: const {
-          'User-Agent': 'Mozilla/5.0 (compatible; GlencoeSkiApp/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; AxSkiApp/1.0)',
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         },
       );
@@ -21,8 +21,18 @@ class TicketAvailabilityService {
       // Heuristics:
       // - Axess pages often include “Book now”.
       // - Some products may still be sold out.
-      if (html.contains('sold out') || html.contains('out of stock')) return false;
-      if (html.contains('book now') || html.contains('add to cart')) return true;
+      if (html.contains('sold out') ||
+          html.contains('out of stock') ||
+          html.contains('epuise') ||
+          html.contains('\u00e9puis\u00e9')) {
+        return false;
+      }
+      if (html.contains('book now') ||
+          html.contains('add to cart') ||
+          html.contains('ajouter au panier') ||
+          html.contains('acheter')) {
+        return true;
+      }
 
       // Some SPAs embed initial state as JSON; try a couple of common hints.
       if (html.contains("\"available\":true") || html.contains("\"isavailable\":true")) return true;

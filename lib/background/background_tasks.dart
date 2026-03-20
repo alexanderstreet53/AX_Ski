@@ -8,7 +8,7 @@ import '../services/notification_service.dart';
 import 'background_checker.dart';
 
 class BackgroundTasks {
-  static const _androidTaskName = 'glencoe_periodic_check';
+  static const _androidTaskName = 'ax_ski_periodic_check';
 
   static Future<void> init() async {
     await NotificationService.instance.init();

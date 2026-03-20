@@ -30,18 +30,22 @@ class MountainReportController extends ChangeNotifier {
       notifyListeners();
     }
 
-    // In debug builds, eagerly load the fixture so the map overlay can render
-    // immediately even if the network request hangs or fails.
-    if (kDebugMode && _rawReport == null) {
+    // Eager fallback: if no cache exists, load bundled fixture so first launch
+    // still has routes/lifts even when network fetch is blocked on device.
+    if (_rawReport == null) {
       try {
         final html = await rootBundle.loadString('assets/fixtures/mountain_report.html');
         final latest = _service.parseFromHtml(html);
         _rawReport = latest;
-        error = 'Using fixture mountain report (startup)';
+        if (kDebugMode) {
+          error = 'Using fixture mountain report (startup)';
+        }
         notifyListeners();
       } catch (_) {
-        error = 'Failed to load fixture mountain report on startup.';
-        notifyListeners();
+        if (kDebugMode) {
+          error = 'Failed to load fixture mountain report on startup.';
+          notifyListeners();
+        }
       }
     }
 
@@ -62,9 +66,19 @@ class MountainReportController extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_cacheKey, MountainReport.encode(latest));
     } catch (e) {
-      // In debug builds, fall back to a local fixture so the map can be tested
-      // offline using the latest captured HTML.
-      if (kDebugMode) {
+      // Fallback to bundled fixture if live fetch fails and no data is loaded.
+      // This avoids empty routes/lifts on fresh installs (especially on iOS).
+      if (_rawReport == null) {
+        try {
+          final html = await rootBundle.loadString('assets/fixtures/mountain_report.html');
+          _rawReport = _service.parseFromHtml(html);
+          if (kDebugMode) {
+            error = 'Using fixture mountain report (reason: $e)';
+          }
+        } catch (_) {
+          error = e.toString();
+        }
+      } else if (kDebugMode) {
         try {
           final html = await rootBundle.loadString('assets/fixtures/mountain_report.html');
           final latest = _service.parseFromHtml(html);

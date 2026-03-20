@@ -17,8 +17,8 @@ class MetOfficeWeatherService {
   Future<MetOfficeForecastBundle> fetchBundle({
     bool excludeParameterMetadata = true,
     bool includeLocationName = true,
-    double latitude = 56.6324,
-    double longitude = -4.8279,
+    double latitude = 42.7197,
+    double longitude = 1.8386,
   }) async {
     final hourly = await fetchForecast(
       timesteps: 'hourly',
@@ -41,8 +41,8 @@ class MetOfficeWeatherService {
     String timesteps = 'hourly',
     bool excludeParameterMetadata = true,
     bool includeLocationName = true,
-    double latitude = 56.6324,
-    double longitude = -4.8279,
+    double latitude = 42.7197,
+    double longitude = 1.8386,
   }) async {
     if (timesteps != 'hourly' && timesteps != 'three-hourly' && timesteps != 'daily') {
       throw ArgumentError('Invalid timesteps: $timesteps');
@@ -122,7 +122,9 @@ class MetOfficeWeatherService {
 
   static double? wetBulbC({required double? tempC, required double? rhPercent}) {
     if (tempC == null || rhPercent == null) return null;
-    final rh = rhPercent.clamp(0, 100);
+    // Some feeds provide RH in [0..1], others in [0..100].
+    final normalizedRh = rhPercent <= 1 ? rhPercent * 100.0 : rhPercent;
+    final rh = normalizedRh.clamp(0, 100);
     // Stull (2011) approximation.
     final tw = tempC * math.atan(0.151977 * math.pow(rh + 8.313659, 0.5)) +
         math.atan(tempC + rh) -
@@ -137,10 +139,11 @@ class MetOfficeWeatherService {
     required double? rhPercent,
     double stationElevationM = 380,
   }) {
-    final tw = wetBulbC(tempC: tempC, rhPercent: rhPercent);
-    if (tw == null) return null;
-    const lapseRate = 0.0055; // °C/m
-    final z0 = stationElevationM + (0 - tw) / lapseRate;
+    if (tempC == null) return null;
+    // Prefer wet-bulb when available, otherwise fall back to dry-bulb.
+    final refTemp = wetBulbC(tempC: tempC, rhPercent: rhPercent) ?? tempC;
+    const lapseRate = 0.006; // °C/m (~6°C / km)
+    final z0 = stationElevationM + (refTemp / lapseRate);
     final clamped = z0.clamp(0, 9000);
     return clamped.round();
   }

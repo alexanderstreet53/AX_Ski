@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../features/map/map_page.dart';
 import '../features/webcams/webcams_page.dart';
-import '../features/tickets/tickets_page.dart';
 import '../features/weather/weather_page.dart';
+import '../features/pass/my_pass_page.dart';
 import '../widgets/glencoe_bottom_nav.dart';
 
 class HomeShell extends StatefulWidget {
@@ -36,17 +36,20 @@ class _HomeShellState extends State<HomeShell> {
       page: WeatherPage(),
     ),
     _TabSpec(
-      label: 'Tickets',
+      label: 'My Pass',
       icon: Icons.confirmation_number_outlined,
       selectedIcon: Icons.confirmation_number,
-      page: TicketsPage(),
+      page: MyPassPage(),
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _tabs[_selectedIndex].page,
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [for (final t in _tabs) t.page],
+      ),
       bottomNavigationBar: GlencoeBottomNav(
         selectedIndex: _selectedIndex,
         onSelect: (i) => setState(() => _selectedIndex = i),
@@ -75,4 +78,3 @@ class _TabSpec {
   final IconData selectedIcon;
   final Widget page;
 }
-

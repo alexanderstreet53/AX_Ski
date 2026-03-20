@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1800, initial-scale=1">
+<title>Weather Layouts x5</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#111;color:#fff;padding:40px;-webkit-font-smoothing:antialiased;}
+h1{text-align:center;font-size:28px;margin-bottom:32px;font-weight:800;letter-spacing:-0.5px;color:#94A3B8;}
+.row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;}
+.phone{width:375px;height:812px;border-radius:40px;overflow:hidden;position:relative;flex-shrink:0;
+  box-shadow:0 0 0 3px #333,0 20px 60px rgba(0,0,0,0.5);display:flex;flex-direction:column;}
+.phone-label{text-align:center;margin-top:12px;font-size:13px;font-weight:700;color:#64748B;letter-spacing:0.5px;max-width:375px;}
+
+/* ═══════════════════════════════════════════
+   1. MOUNTAIN ELEVATION STACK
+   Full-bleed dark, 3 elevation zones stacked
+   ═══════════════════════════════════════════ */
+.W1{background:#0B1120;}
+.W1 .hdr{padding:52px 16px 10px;display:flex;align-items:center;gap:10px;}
+.W1 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.W1 .hdr-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.W1 .scroll{flex:1;overflow-y:auto;padding:12px;}
+
+.W1 .elev-card{
+  border-radius:20px;overflow:hidden;margin-bottom:12px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.W1 .ec-header{
+  padding:16px 18px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.W1 .ec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.W1 .ec-name{font-size:14px;font-weight:800;flex:1;}
+.W1 .ec-elev{font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);}
+.W1 .ec-body{padding:0 18px 16px;display:flex;align-items:flex-end;gap:16px;}
+.W1 .ec-temp{font-size:48px;font-weight:900;line-height:1;letter-spacing:-2px;}
+.W1 .ec-icon{font-size:36px;}
+.W1 .ec-details{flex:1;}
+.W1 .ec-summary{font-size:14px;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:6px;}
+.W1 .ec-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.W1 .ec-pill{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);}
+
+.W1 .ec-summit{background:linear-gradient(135deg,#1a1040,#2a1860);}
+.W1 .ec-mid{background:linear-gradient(135deg,#0F2040,#162850);}
+.W1 .ec-base{background:linear-gradient(135deg,#122820,#1a3830);}
+
+.W1 .ec-hourly{
+  display:flex;gap:1px;overflow-x:auto;margin:0 -18px;padding:12px 18px 0;
+  border-top:1px solid rgba(255,255,255,0.04);scrollbar-width:none;
+}
+.W1 .ec-hourly::-webkit-scrollbar{display:none;}
+.W1 .eh{text-align:center;min-width:48px;padding:8px 4px;flex-shrink:0;}
+.W1 .eh-time{font-size:10px;color:rgba(255,255,255,0.3);font-weight:600;margin-bottom:4px;}
+.W1 .eh-icon{font-size:16px;margin-bottom:2px;}
+.W1 .eh-temp{font-size:12px;font-weight:800;}
+.W1 .eh-wind{font-size:9px;color:rgba(255,255,255,0.3);font-weight:600;margin-top:2px;}
+
+.W1 .freeze-bar{
+  display:flex;align-items:center;gap:8px;padding:14px 16px;
+  border-radius:14px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.1);
+  margin-bottom:12px;
+}
+.W1 .fb-icon{font-size:18px;}
+.W1 .fb-text{font-size:13px;font-weight:700;flex:1;}
+.W1 .fb-val{font-size:16px;font-weight:900;color:#38BDF8;}
+
+/* ═══════════════════════════════════════════
+   2. VISUAL MOUNTAIN PROFILE
+   Cross-section illustration with temps
+   ═══════════════════════════════════════════ */
+.W2{background:#F0F4FA;}
+.W2 .hdr{background:linear-gradient(135deg,#0A1628,#162850);padding:52px 16px 14px;display:flex;align-items:center;gap:10px;color:#fff;}
+.W2 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.W2 .hdr-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.7);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.W2 .mountain{
+  position:relative;height:260px;overflow:hidden;
+  background:linear-gradient(180deg,#C4D8F0 0%,#E8EFF8 40%,#F0F4FA 100%);
+}
+.W2 .mtn-shape{
+  position:absolute;bottom:0;left:0;right:0;height:180px;
+  background:linear-gradient(180deg,#94A3B8 0%,#CBD5E1 60%,#E2E8F4 100%);
+  clip-path:polygon(0 100%,15% 30%,30% 50%,45% 15%,55% 25%,70% 5%,85% 40%,100% 60%,100% 100%);
+}
+.W2 .mtn-snow{
+  position:absolute;bottom:0;left:0;right:0;height:180px;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0.6) 40%,transparent 60%);
+  clip-path:polygon(0 100%,15% 30%,30% 50%,45% 15%,55% 25%,70% 5%,85% 40%,100% 60%,100% 100%);
+  opacity:0.5;
+}
+.W2 .wx-pin{
+  position:absolute;text-align:center;transform:translateX(-50%);
+}
+.W2 .wp-bubble{
+  padding:8px 12px;border-radius:12px;background:#fff;
+  box-shadow:0 2px 12px rgba(0,0,0,0.1);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.W2 .wp-temp{font-size:18px;font-weight:900;color:#0A1628;}
+.W2 .wp-icon{font-size:18px;}
+.W2 .wp-label{
+  font-size:10px;font-weight:700;color:#64748B;margin-top:4px;
+  background:rgba(255,255,255,0.8);padding:2px 6px;border-radius:4px;
+}
+.W2 .wp-line{width:1px;height:20px;background:#94A3B8;margin:2px auto;}
+
+.W2 .scroll{flex:1;overflow-y:auto;padding:16px;}
+.W2 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.W2 .dg-card{padding:14px;border-radius:14px;background:#fff;border:1px solid #E2E8F0;}
+.W2 .dg-label{font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.W2 .dg-val{font-size:20px;font-weight:900;color:#0A1628;}
+.W2 .dg-sub{font-size:11px;color:#64748B;font-weight:500;margin-top:2px;}
+.W2 .dg-icon{font-size:16px;float:right;margin-top:-2px;}
+
+.W2 .sec{font-size:13px;font-weight:800;color:#0A1628;margin:4px 0 8px;display:flex;align-items:center;gap:6px;}
+.W2 .sec-bar{width:4px;height:14px;border-radius:2px;background:#3B82F6;}
+.W2 .fc-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.W2 .fc-row::-webkit-scrollbar{display:none;}
+.W2 .fc-tile{
+  min-width:72px;padding:10px 8px;border-radius:14px;
+  background:#fff;border:1px solid #E2E8F0;text-align:center;
+  flex-shrink:0;
+}
+.W2 .fc-tile.sel{border:2px solid #3B82F6;box-shadow:0 2px 8px rgba(59,130,246,0.15);}
+.W2 .fc-time{font-size:11px;font-weight:700;color:#94A3B8;margin-bottom:4px;}
+.W2 .fc-icon{font-size:20px;margin-bottom:2px;}
+.W2 .fc-temp{font-size:14px;font-weight:900;color:#0A1628;}
+.W2 .fc-wind{font-size:10px;color:#94A3B8;margin-top:2px;}
+
+/* ═══════════════════════════════════════════
+   3. TIMELINE / HOUR-BY-HOUR
+   Vertical timeline, each hour a card
+   ═══════════════════════════════════════════ */
+.W3{background:#0F172A;}
+.W3 .hdr{padding:52px 16px 12px;display:flex;align-items:center;gap:10px;}
+.W3 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.W3 .loc-chip{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:4px;}
+
+.W3 .now-strip{
+  margin:0 16px 12px;padding:20px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(6,182,212,0.08));
+  border:1px solid rgba(139,92,246,0.12);
+  display:flex;align-items:center;gap:16px;
+}
+.W3 .ns-temp{font-size:52px;font-weight:900;line-height:1;letter-spacing:-3px;
+  background:linear-gradient(135deg,#fff,#38BDF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.W3 .ns-info{flex:1;}
+.W3 .ns-label{font-size:10px;font-weight:700;color:#8B5CF6;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.W3 .ns-summary{font-size:15px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:4px;}
+.W3 .ns-detail{font-size:12px;color:#64748B;}
+.W3 .ns-icon{font-size:36px;}
+
+.W3 .scroll{flex:1;overflow-y:auto;padding:0 16px 16px;}
+.W3 .day-head{
+  display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;
+}
+.W3 .day-head::-webkit-scrollbar{display:none;}
+.W3 .dh-chip{
+  padding:8px 16px;border-radius:10px;flex-shrink:0;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+  font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);cursor:pointer;
+  transition:all 0.15s;
+}
+.W3 .dh-chip.active{background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.2);color:#A78BFA;}
+
+.W3 .timeline{position:relative;padding-left:28px;}
+.W3 .tl-line{position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.04);}
+.W3 .tl-item{position:relative;margin-bottom:4px;}
+.W3 .tl-dot{
+  position:absolute;left:-24px;top:14px;width:12px;height:12px;
+  border-radius:50%;background:#1E293B;border:2px solid rgba(255,255,255,0.1);
+}
+.W3 .tl-dot.now{background:#8B5CF6;border-color:#8B5CF6;box-shadow:0 0 8px rgba(139,92,246,0.4);}
+.W3 .tl-card{
+  padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);
+  display:flex;align-items:center;gap:10px;
+}
+.W3 .tl-card:hover{background:rgba(255,255,255,0.05);}
+.W3 .tl-time{font-size:12px;font-weight:800;min-width:42px;color:rgba(255,255,255,0.4);}
+.W3 .tl-icon{font-size:22px;flex-shrink:0;}
+.W3 .tl-info{flex:1;}
+.W3 .tl-temp{font-size:16px;font-weight:900;}
+.W3 .tl-desc{font-size:11px;color:#64748B;margin-top:1px;}
+.W3 .tl-wind{font-size:11px;color:#475569;font-weight:600;}
+.W3 .tl-precip{
+  padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;
+  background:rgba(56,189,248,0.1);color:#38BDF8;
+}
+
+/* ═══════════════════════════════════════════
+   4. MULTI-LOCATION COMPARISON
+   Side-by-side elevation comparison
+   ═══════════════════════════════════════════ */
+.W4{background:#FAFAF7;}
+.W4 .hdr{background:linear-gradient(90deg,#78350F,#92400E);padding:52px 16px 14px;display:flex;align-items:center;gap:10px;color:#fff;}
+.W4 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.W4 .scroll{flex:1;overflow-y:auto;padding:16px;}
+
+.W4 .compare-strip{
+  display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;
+}
+.W4 .compare-strip::-webkit-scrollbar{display:none;}
+.W4 .cs-card{
+  flex:1;min-width:105px;padding:16px 12px;border-radius:18px;
+  background:#fff;border:2px solid #E7E5E4;text-align:center;
+  flex-shrink:0;cursor:pointer;transition:all 0.15s;
+}
+.W4 .cs-card.sel{border-color:#D97706;box-shadow:0 4px 16px rgba(217,119,6,0.15);}
+.W4 .cs-elev{font-size:10px;font-weight:700;color:#A8A29E;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;}
+.W4 .cs-icon{font-size:28px;margin-bottom:4px;}
+.W4 .cs-temp{font-size:28px;font-weight:900;color:#1C1917;letter-spacing:-1px;}
+.W4 .cs-name{font-size:12px;font-weight:700;color:#78716C;margin-top:4px;}
+.W4 .cs-summary{font-size:11px;color:#A8A29E;margin-top:2px;}
+
+.W4 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.W4 .ig-card{padding:12px;border-radius:12px;background:#fff;border:1px solid #E7E5E4;}
+.W4 .ig-label{font-size:10px;font-weight:700;color:#A8A29E;text-transform:uppercase;letter-spacing:0.5px;}
+.W4 .ig-val{font-size:18px;font-weight:900;color:#1C1917;margin-top:2px;}
+.W4 .ig-sub{font-size:11px;color:#78716C;margin-top:1px;}
+.W4 .ig-icon{float:right;font-size:16px;margin-top:-4px;}
+
+.W4 .sec{font-size:13px;font-weight:800;color:#1C1917;margin:4px 0 8px;display:flex;align-items:center;gap:6px;}
+.W4 .sec-dot{width:6px;height:6px;border-radius:50%;background:#D97706;}
+.W4 .fc-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.W4 .fc-row::-webkit-scrollbar{display:none;}
+.W4 .fc-tile{
+  min-width:80px;padding:10px;border-radius:14px;text-align:center;
+  background:#fff;border:1px solid #E7E5E4;flex-shrink:0;
+}
+.W4 .fc-tile.sel{border:2px solid #D97706;background:#FFFBEB;}
+.W4 .ft-time{font-size:11px;font-weight:700;color:#A8A29E;margin-bottom:3px;}
+.W4 .ft-icon{font-size:20px;margin-bottom:2px;}
+.W4 .ft-temp{font-size:14px;font-weight:900;color:#1C1917;}
+.W4 .ft-precip{font-size:10px;color:#D97706;font-weight:700;margin-top:2px;}
+
+.W4 .freeze-strip{
+  display:flex;align-items:center;gap:8px;padding:12px 14px;
+  border-radius:12px;background:#FFFBEB;border:1px solid rgba(217,119,6,0.15);margin-bottom:14px;
+}
+.W4 .fz-icon{font-size:16px;}
+.W4 .fz-text{font-size:12px;font-weight:600;color:#78716C;flex:1;}
+.W4 .fz-val{font-size:15px;font-weight:900;color:#D97706;}
+
+/* ═══════════════════════════════════════════
+   5. VISUAL DASHBOARD / WIDGETS
+   Card-based widget grid
+   ═══════════════════════════════════════════ */
+.W5{background:#0F172A;}
+.W5 .hdr{padding:52px 16px 10px;display:flex;align-items:center;gap:10px;}
+.W5 .hdr-t{font-size:20px;font-weight:800;flex:1;}
+.W5 .loc-pill{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);}
+.W5 .scroll{flex:1;overflow-y:auto;padding:12px;}
+
+.W5 .widget{
+  border-radius:18px;padding:16px;margin-bottom:10px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);
+  backdrop-filter:blur(8px);
+}
+.W5 .w-label{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.W5 .w-dot{width:5px;height:5px;border-radius:50%;}
+
+/* Big temp widget */
+.W5 .w-temp-row{display:flex;align-items:flex-end;gap:12px;margin-bottom:8px;}
+.W5 .w-big-temp{font-size:56px;font-weight:900;line-height:1;letter-spacing:-3px;}
+.W5 .w-temp-info{padding-bottom:6px;}
+.W5 .w-summary{font-size:15px;font-weight:700;color:rgba(255,255,255,0.8);}
+.W5 .w-feels{font-size:12px;color:#64748B;margin-top:2px;}
+.W5 .w-icon{font-size:42px;margin-left:auto;padding-bottom:6px;}
+
+/* Wind widget */
+.W5 .wind-display{display:flex;align-items:center;gap:16px;}
+.W5 .wind-compass{
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,0.03);border:2px solid rgba(255,255,255,0.06);
+  position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.W5 .compass-n{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:rgba(255,255,255,0.3);}
+.W5 .compass-arrow{
+  width:3px;height:28px;border-radius:2px;
+  background:linear-gradient(180deg,#EF4444,transparent);
+  transform:rotate(-30deg);transform-origin:bottom center;
+}
+.W5 .wind-stats{flex:1;}
+.W5 .ws-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+.W5 .ws-row:last-child{border:none;}
+.W5 .ws-label{font-size:12px;color:#64748B;font-weight:600;}
+.W5 .ws-val{font-size:13px;font-weight:800;}
+
+/* Snow widget */
+.W5 .snow-bars{display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:8px;}
+.W5 .sb{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#38BDF8,rgba(56,189,248,0.3));min-height:4px;transition:height 0.3s;}
+.W5 .snow-labels{display:flex;gap:6px;}
+.W5 .sl{flex:1;text-align:center;font-size:9px;color:#475569;font-weight:600;}
+.W5 .snow-total{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.04);}
+.W5 .st-item{text-align:center;}
+.W5 .st-val{font-size:18px;font-weight:900;}
+.W5 .st-label{font-size:9px;color:#475569;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+
+/* Hourly mini strip */
+.W5 .hourly-strip{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
+.W5 .hourly-strip::-webkit-scrollbar{display:none;}
+.W5 .hs{text-align:center;min-width:50px;padding:8px 4px;flex-shrink:0;border-radius:10px;}
+.W5 .hs.now{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.15);}
+.W5 .hs-time{font-size:10px;font-weight:600;color:#475569;margin-bottom:4px;}
+.W5 .hs-icon{font-size:16px;margin-bottom:2px;}
+.W5 .hs-temp{font-size:12px;font-weight:800;}
+.W5 .hs-bar{width:3px;height:20px;border-radius:2px;background:rgba(56,189,248,0.2);margin:4px auto 0;position:relative;overflow:hidden;}
+.W5 .hs-fill{position:absolute;bottom:0;width:100%;border-radius:2px;background:#38BDF8;}
+</style>
+</head>
+<body>
+
+<h1>Weather Page Layouts</h1>
+<div class="row">
+
+<!-- ═══ 1: ELEVATION STACK ═══ -->
+<div>
+<div class="phone W1">
+  <div class="hdr"><div class="hdr-t">Weather</div><button class="hdr-btn">&#x21bb;</button></div>
+  <div class="scroll">
+    <div class="freeze-bar">
+      <div class="fb-icon">&#10052;</div>
+      <div class="fb-text">Freezing level</div>
+      <div class="fb-val">1200m</div>
+    </div>
+
+    <div class="elev-card ec-summit">
+      <div class="ec-header">
+        <div class="ec-dot" style="background:#A78BFA;box-shadow:0 0 6px #A78BFA;"></div>
+        <div class="ec-name">Summit</div>
+        <div class="ec-elev">2400m</div>
+      </div>
+      <div class="ec-body">
+        <div class="ec-temp">-8&deg;</div>
+        <div class="ec-icon">&#127784;&#65039;</div>
+        <div class="ec-details">
+          <div class="ec-summary">Heavy Snow</div>
+          <div class="ec-pills">
+            <div class="ec-pill">&#128168; 45 mph NW</div>
+            <div class="ec-pill">&#128167; 90%</div>
+          </div>
+        </div>
+      </div>
+      <div class="ec-hourly">
+        <div class="eh"><div class="eh-time">14</div><div class="eh-icon">&#127784;</div><div class="eh-temp">-8&deg;</div><div class="eh-wind">45</div></div>
+        <div class="eh"><div class="eh-time">15</div><div class="eh-icon">&#127784;</div><div class="eh-temp">-9&deg;</div><div class="eh-wind">42</div></div>
+        <div class="eh"><div class="eh-time">16</div><div class="eh-icon">&#9729;</div><div class="eh-temp">-10&deg;</div><div class="eh-wind">38</div></div>
+        <div class="eh"><div class="eh-time">17</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-11&deg;</div><div class="eh-wind">35</div></div>
+        <div class="eh"><div class="eh-time">18</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-12&deg;</div><div class="eh-wind">30</div></div>
+        <div class="eh"><div class="eh-time">19</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-13&deg;</div><div class="eh-wind">28</div></div>
+      </div>
+    </div>
+
+    <div class="elev-card ec-mid">
+      <div class="ec-header">
+        <div class="ec-dot" style="background:#38BDF8;box-shadow:0 0 6px #38BDF8;"></div>
+        <div class="ec-name">Mid-Mountain</div>
+        <div class="ec-elev">1400m</div>
+      </div>
+      <div class="ec-body">
+        <div class="ec-temp">-4&deg;</div>
+        <div class="ec-icon">&#127784;&#65039;</div>
+        <div class="ec-details">
+          <div class="ec-summary">Light Snow</div>
+          <div class="ec-pills">
+            <div class="ec-pill">&#128168; 32 mph NW</div>
+            <div class="ec-pill">&#128167; 75%</div>
+          </div>
+        </div>
+      </div>
+      <div class="ec-hourly">
+        <div class="eh"><div class="eh-time">14</div><div class="eh-icon">&#127784;</div><div class="eh-temp">-4&deg;</div><div class="eh-wind">32</div></div>
+        <div class="eh"><div class="eh-time">15</div><div class="eh-icon">&#127784;</div><div class="eh-temp">-5&deg;</div><div class="eh-wind">28</div></div>
+        <div class="eh"><div class="eh-time">16</div><div class="eh-icon">&#9729;</div><div class="eh-temp">-5&deg;</div><div class="eh-wind">25</div></div>
+        <div class="eh"><div class="eh-time">17</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-6&deg;</div><div class="eh-wind">20</div></div>
+        <div class="eh"><div class="eh-time">18</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-7&deg;</div><div class="eh-wind">18</div></div>
+        <div class="eh"><div class="eh-time">19</div><div class="eh-icon">&#127769;</div><div class="eh-temp">-8&deg;</div><div class="eh-wind">15</div></div>
+      </div>
+    </div>
+
+    <div class="elev-card ec-base">
+      <div class="ec-header">
+        <div class="ec-dot" style="background:#34D399;box-shadow:0 0 6px #34D399;"></div>
+        <div class="ec-name">Ax-les-Thermes</div>
+        <div class="ec-elev">720m</div>
+      </div>
+      <div class="ec-body">
+        <div class="ec-temp">2&deg;</div>
+        <div class="ec-icon">&#9925;</div>
+        <div class="ec-details">
+          <div class="ec-summary">Partly Cloudy</div>
+          <div class="ec-pills">
+            <div class="ec-pill">&#128168; 15 mph W</div>
+            <div class="ec-pill">&#128167; 25%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:8px;font-size:11px;color:#475569;">Provided by the Met Office</div>
+  </div>
+</div>
+<div class="phone-label">1. Elevation Stack – Summit / Mid / Base cards</div>
+</div>
+
+<!-- ═══ 2: MOUNTAIN PROFILE ═══ -->
+<div>
+<div class="phone W2">
+  <div class="hdr"><div class="hdr-t">Weather</div><button class="hdr-btn">&#x21bb;</button></div>
+  <div class="mountain">
+    <div class="mtn-shape"></div>
+    <div class="mtn-snow"></div>
+    <div class="wx-pin" style="top:22%;left:68%;">
+      <div class="wp-bubble"><span class="wp-icon">&#127784;</span><span class="wp-temp">-8&deg;</span></div>
+      <div class="wp-line"></div>
+      <div class="wp-label">Summit 2400m</div>
+    </div>
+    <div class="wx-pin" style="top:48%;left:38%;">
+      <div class="wp-bubble"><span class="wp-icon">&#127784;</span><span class="wp-temp">-4&deg;</span></div>
+      <div class="wp-line"></div>
+      <div class="wp-label">Bonascre 1400m</div>
+    </div>
+    <div class="wx-pin" style="top:68%;left:75%;">
+      <div class="wp-bubble"><span class="wp-icon">&#9925;</span><span class="wp-temp">2&deg;</span></div>
+      <div class="wp-line"></div>
+      <div class="wp-label">Town 720m</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="detail-grid">
+      <div class="dg-card"><div class="dg-icon">&#128168;</div><div class="dg-label">Wind</div><div class="dg-val">32 mph</div><div class="dg-sub">Gusts NW</div></div>
+      <div class="dg-card"><div class="dg-icon">&#128167;</div><div class="dg-label">Precip</div><div class="dg-val">75%</div><div class="dg-sub">Snow likely</div></div>
+      <div class="dg-card"><div class="dg-icon">&#10052;</div><div class="dg-label">Freezing</div><div class="dg-val">1200m</div><div class="dg-sub">Snow above</div></div>
+      <div class="dg-card"><div class="dg-icon">&#127777;</div><div class="dg-label">Feels Like</div><div class="dg-val">-8&deg;</div><div class="dg-sub">At 1400m</div></div>
+    </div>
+    <div class="sec"><div class="sec-bar"></div>Hourly at Bonascre</div>
+    <div class="fc-row">
+      <div class="fc-tile sel"><div class="fc-time">Now</div><div class="fc-icon">&#127784;</div><div class="fc-temp">-4&deg;</div><div class="fc-wind">32 NW</div></div>
+      <div class="fc-tile"><div class="fc-time">15:00</div><div class="fc-icon">&#127784;</div><div class="fc-temp">-5&deg;</div><div class="fc-wind">28 NW</div></div>
+      <div class="fc-tile"><div class="fc-time">16:00</div><div class="fc-icon">&#9729;</div><div class="fc-temp">-5&deg;</div><div class="fc-wind">25 W</div></div>
+      <div class="fc-tile"><div class="fc-time">17:00</div><div class="fc-icon">&#127769;</div><div class="fc-temp">-6&deg;</div><div class="fc-wind">20 W</div></div>
+      <div class="fc-tile"><div class="fc-time">18:00</div><div class="fc-icon">&#127769;</div><div class="fc-temp">-7&deg;</div><div class="fc-wind">15 W</div></div>
+    </div>
+    <div class="sec" style="margin-top:12px;"><div class="sec-bar"></div>7-Day</div>
+    <div class="fc-row">
+      <div class="fc-tile sel"><div class="fc-time">Today</div><div class="fc-icon">&#127784;</div><div class="fc-temp">-2/-8</div></div>
+      <div class="fc-tile"><div class="fc-time">Fri</div><div class="fc-icon">&#9925;</div><div class="fc-temp">1/-5</div></div>
+      <div class="fc-tile"><div class="fc-time">Sat</div><div class="fc-icon">&#9728;&#65039;</div><div class="fc-temp">3/-2</div></div>
+      <div class="fc-tile"><div class="fc-time">Sun</div><div class="fc-icon">&#127783;</div><div class="fc-temp">-1/-7</div></div>
+      <div class="fc-tile"><div class="fc-time">Mon</div><div class="fc-icon">&#9925;</div><div class="fc-temp">0/-4</div></div>
+    </div>
+  </div>
+</div>
+<div class="phone-label">2. Mountain Profile – Visual cross-section with weather pins</div>
+</div>
+
+<!-- ═══ 3: VERTICAL TIMELINE ═══ -->
+<div>
+<div class="phone W3">
+  <div class="hdr">
+    <div class="hdr-t">Weather</div>
+    <div class="loc-chip">&#128205; Bonascre 1400m</div>
+  </div>
+  <div class="now-strip">
+    <div class="ns-temp">-4&deg;</div>
+    <div class="ns-info">
+      <div class="ns-label">Right now</div>
+      <div class="ns-summary">Light Snow</div>
+      <div class="ns-detail">Feels -8&deg; &bull; &#10052; Freeze 1200m</div>
+    </div>
+    <div class="ns-icon">&#127784;&#65039;</div>
+  </div>
+  <div class="scroll">
+    <div class="day-head">
+      <div class="dh-chip active">Today</div>
+      <div class="dh-chip">Tomorrow</div>
+      <div class="dh-chip">Sat</div>
+      <div class="dh-chip">Sun</div>
+      <div class="dh-chip">Mon</div>
+      <div class="dh-chip">Tue</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-dot now"></div>
+        <div class="tl-card"><div class="tl-time">14:00</div><div class="tl-icon">&#127784;&#65039;</div><div class="tl-info"><div class="tl-temp">-4&deg;</div><div class="tl-desc">Light Snow &bull; Feels -8&deg;</div></div><div style="text-align:right"><div class="tl-wind">32 NW</div><div class="tl-precip" style="margin-top:4px;">80%</div></div></div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-time">15:00</div><div class="tl-icon">&#127784;&#65039;</div><div class="tl-info"><div class="tl-temp">-5&deg;</div><div class="tl-desc">Snow &bull; Feels -9&deg;</div></div><div style="text-align:right"><div class="tl-wind">28 NW</div><div class="tl-precip" style="margin-top:4px;">75%</div></div></div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-time">16:00</div><div class="tl-icon">&#9729;&#65039;</div><div class="tl-info"><div class="tl-temp">-5&deg;</div><div class="tl-desc">Cloudy &bull; Feels -10&deg;</div></div><div style="text-align:right"><div class="tl-wind">25 W</div><div class="tl-precip" style="margin-top:4px;">60%</div></div></div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-time">17:00</div><div class="tl-icon">&#127769;</div><div class="tl-info"><div class="tl-temp">-6&deg;</div><div class="tl-desc">Clear &bull; Feels -11&deg;</div></div><div style="text-align:right"><div class="tl-wind">20 W</div><div class="tl-precip" style="margin-top:4px;">45%</div></div></div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-time">18:00</div><div class="tl-icon">&#127769;</div><div class="tl-info"><div class="tl-temp">-7&deg;</div><div class="tl-desc">Clear &bull; Feels -12&deg;</div></div><div style="text-align:right"><div class="tl-wind">15 W</div><div class="tl-precip" style="margin-top:4px;">30%</div></div></div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-time">19:00</div><div class="tl-icon">&#127769;</div><div class="tl-info"><div class="tl-temp">-9&deg;</div><div class="tl-desc">Clear &bull; Feels -14&deg;</div></div><div style="text-align:right"><div class="tl-wind">12 W</div><div class="tl-precip" style="margin-top:4px;">15%</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="phone-label">3. Vertical Timeline – Hour-by-hour with now marker</div>
+</div>
+
+<!-- ═══ 4: MULTI-LOCATION COMPARISON ═══ -->
+<div>
+<div class="phone W4">
+  <div class="hdr"><div class="hdr-t">Weather</div></div>
+  <div class="scroll">
+    <div class="compare-strip">
+      <div class="cs-card sel">
+        <div class="cs-elev">2400m</div>
+        <div class="cs-icon">&#127784;&#65039;</div>
+        <div class="cs-temp">-8&deg;</div>
+        <div class="cs-name">Summit</div>
+        <div class="cs-summary">Heavy Snow</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-elev">1400m</div>
+        <div class="cs-icon">&#127784;&#65039;</div>
+        <div class="cs-temp">-4&deg;</div>
+        <div class="cs-name">Bonascre</div>
+        <div class="cs-summary">Light Snow</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-elev">720m</div>
+        <div class="cs-icon">&#9925;</div>
+        <div class="cs-temp">2&deg;</div>
+        <div class="cs-name">Town</div>
+        <div class="cs-summary">Partly Cloudy</div>
+      </div>
+    </div>
+
+    <div class="freeze-strip">
+      <div class="fz-icon">&#10052;</div>
+      <div class="fz-text">Freezing level</div>
+      <div class="fz-val">1200m</div>
+    </div>
+
+    <div class="info-grid">
+      <div class="ig-card"><div class="ig-icon">&#128168;</div><div class="ig-label">Wind</div><div class="ig-val">45 mph</div><div class="ig-sub">Gusts NW at summit</div></div>
+      <div class="ig-card"><div class="ig-icon">&#128167;</div><div class="ig-label">Precipitation</div><div class="ig-val">90%</div><div class="ig-sub">Heavy snow above 1200m</div></div>
+      <div class="ig-card"><div class="ig-icon">&#127777;</div><div class="ig-label">Feels Like</div><div class="ig-val">-15&deg;</div><div class="ig-sub">At summit</div></div>
+      <div class="ig-card"><div class="ig-icon">&#9728;&#65039;</div><div class="ig-label">Visibility</div><div class="ig-val">100m</div><div class="ig-sub">Very poor at summit</div></div>
+    </div>
+
+    <div class="sec"><div class="sec-dot"></div>Hourly – Summit</div>
+    <div class="fc-row">
+      <div class="fc-tile sel"><div class="ft-time">Now</div><div class="ft-icon">&#127784;</div><div class="ft-temp">-8&deg;</div><div class="ft-precip">90%</div></div>
+      <div class="fc-tile"><div class="ft-time">15:00</div><div class="ft-icon">&#127784;</div><div class="ft-temp">-9&deg;</div><div class="ft-precip">85%</div></div>
+      <div class="fc-tile"><div class="ft-time">16:00</div><div class="ft-icon">&#9729;</div><div class="ft-temp">-10&deg;</div><div class="ft-precip">70%</div></div>
+      <div class="fc-tile"><div class="ft-time">17:00</div><div class="ft-icon">&#127769;</div><div class="ft-temp">-11&deg;</div><div class="ft-precip">50%</div></div>
+      <div class="fc-tile"><div class="ft-time">18:00</div><div class="ft-icon">&#127769;</div><div class="ft-temp">-12&deg;</div><div class="ft-precip">30%</div></div>
+    </div>
+
+    <div class="sec" style="margin-top:12px;"><div class="sec-dot"></div>7-Day</div>
+    <div class="fc-row">
+      <div class="fc-tile sel"><div class="ft-time">Today</div><div class="ft-icon">&#127784;</div><div class="ft-temp">-2/-8</div></div>
+      <div class="fc-tile"><div class="ft-time">Fri</div><div class="ft-icon">&#9925;</div><div class="ft-temp">1/-5</div></div>
+      <div class="fc-tile"><div class="ft-time">Sat</div><div class="ft-icon">&#9728;&#65039;</div><div class="ft-temp">3/-2</div></div>
+      <div class="fc-tile"><div class="ft-time">Sun</div><div class="ft-icon">&#127783;</div><div class="ft-temp">-1/-7</div></div>
+    </div>
+    <div style="text-align:center;margin-top:12px;font-size:11px;color:#A8A29E;">Provided by the Met Office</div>
+  </div>
+</div>
+<div class="phone-label">4. Multi-Location – Compare summit / mid / base side-by-side</div>
+</div>
+
+<!-- ═══ 5: WIDGET DASHBOARD ═══ -->
+<div>
+<div class="phone W5">
+  <div class="hdr"><div class="hdr-t">Weather</div><div class="loc-pill">&#128205; Bonascre 1400m</div></div>
+  <div class="scroll">
+    <!-- Temperature -->
+    <div class="widget">
+      <div class="w-label"><div class="w-dot" style="background:#38BDF8;"></div>Temperature</div>
+      <div class="w-temp-row">
+        <div class="w-big-temp">-4&deg;</div>
+        <div class="w-temp-info"><div class="w-summary">Light Snow</div><div class="w-feels">Feels like -8&deg;</div></div>
+        <div class="w-icon">&#127784;&#65039;</div>
+      </div>
+    </div>
+
+    <!-- Hourly -->
+    <div class="widget">
+      <div class="w-label"><div class="w-dot" style="background:#A78BFA;"></div>Hourly</div>
+      <div class="hourly-strip">
+        <div class="hs now"><div class="hs-time">Now</div><div class="hs-icon">&#127784;</div><div class="hs-temp">-4&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:80%;"></div></div></div>
+        <div class="hs"><div class="hs-time">15</div><div class="hs-icon">&#127784;</div><div class="hs-temp">-5&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:75%;"></div></div></div>
+        <div class="hs"><div class="hs-time">16</div><div class="hs-icon">&#9729;</div><div class="hs-temp">-5&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:60%;"></div></div></div>
+        <div class="hs"><div class="hs-time">17</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-6&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:45%;"></div></div></div>
+        <div class="hs"><div class="hs-time">18</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-7&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:30%;"></div></div></div>
+        <div class="hs"><div class="hs-time">19</div><div class="hs-icon">&#127769;</div><div class="hs-temp">-9&deg;</div><div class="hs-bar"><div class="hs-fill" style="height:15%;"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Wind -->
+    <div class="widget">
+      <div class="w-label"><div class="w-dot" style="background:#EF4444;"></div>Wind</div>
+      <div class="wind-display">
+        <div class="wind-compass">
+          <div class="compass-n">N</div>
+          <div class="compass-arrow"></div>
+        </div>
+        <div class="wind-stats">
+          <div class="ws-row"><div class="ws-label">Speed</div><div class="ws-val">25 mph</div></div>
+          <div class="ws-row"><div class="ws-label">Gusts</div><div class="ws-val">32 mph</div></div>
+          <div class="ws-row"><div class="ws-label">Direction</div><div class="ws-val">NW 315&deg;</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snow -->
+    <div class="widget">
+      <div class="w-label"><div class="w-dot" style="background:#38BDF8;"></div>Snowfall – Next 7 Days</div>
+      <div class="snow-bars">
+        <div class="sb" style="height:85%;"></div>
+        <div class="sb" style="height:30%;"></div>
+        <div class="sb" style="height:10%;"></div>
+        <div class="sb" style="height:70%;"></div>
+        <div class="sb" style="height:45%;"></div>
+        <div class="sb" style="height:20%;"></div>
+        <div class="sb" style="height:5%;"></div>
+      </div>
+      <div class="snow-labels">
+        <div class="sl">Thu</div><div class="sl">Fri</div><div class="sl">Sat</div><div class="sl">Sun</div><div class="sl">Mon</div><div class="sl">Tue</div><div class="sl">Wed</div>
+      </div>
+      <div class="snow-total">
+        <div class="st-item"><div class="st-val">45cm</div><div class="st-label">Base</div></div>
+        <div class="st-item"><div class="st-val">28cm</div><div class="st-label">Fresh (7d)</div></div>
+        <div class="st-item"><div class="st-val">1200m</div><div class="st-label">Freeze</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:4px;font-size:11px;color:#475569;">Provided by the Met Office</div>
+  </div>
+</div>
+<div class="phone-label">5. Widget Dashboard – Modular cards for each data type</div>
+</div>
+
+</div>
+</body>
+</html>
